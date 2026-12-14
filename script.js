@@ -15,7 +15,6 @@ function changeBackgroundWall(wallType, btn) {
     }
 }
 
-// Función para alternar el Ancho del Wall Panel (Completo, Sección Parcial o Solo Izquierdo)
 // Función para alternar el Ancho del Wall Panel
 function setWallWidth(mode, btn) {
     document.querySelectorAll('.width-btn').forEach(b => b.classList.remove('active'));
@@ -130,6 +129,7 @@ function togglePanelLed(ledType, btn) {
         if (ambientGlow) ambientGlow.classList.add('glow-cool');
     }
 }
+
 function toggleSideLed(ledType, btn) {
     document.querySelectorAll('.side-led-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -230,12 +230,17 @@ function registrarAccionEnSheet(accion, producto = "N/A") {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. REGISTRAR APERTURA DE CALCULADORA
+    // 1. REGISTRAR APERTURA DE SIMULADOR (solo al abrir el simulador)
+    document.querySelector("button[onclick*=\"simulator\"]")?.addEventListener("click", () => {
+        registrarAccionEnSheet("Uso de Simulador", "Apertura de Simulador");
+    });
+
+    // 2. REGISTRAR APERTURA DE CALCULADORA
     document.querySelector("button[onclick*=\"calculator\"]")?.addEventListener("click", () => {
         registrarAccionEnSheet("Uso de Calculadora", "Apertura de Calculadora");
     });
 
-    // 2. REGISTRAR PANEL SPC
+    // 3. REGISTRAR PANEL SPC
     document.querySelectorAll(".tex-btn").forEach(boton => {
         boton.addEventListener("click", (e) => {
             let nombreProducto = e.target.innerText.trim();
@@ -243,7 +248,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // 3. REGISTRAR WALL PANEL
+    // 4. REGISTRAR WALL PANEL
     document.querySelectorAll(".wpc-btn").forEach(boton => {
         boton.addEventListener("click", (e) => {
             let nombreProducto = e.target.innerText.trim();
