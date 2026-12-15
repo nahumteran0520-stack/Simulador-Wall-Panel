@@ -100,6 +100,15 @@
                     </div>
                 </div>
 
+                <!-- CATEGORÍA: TELEVISOR (PNG TRANSPARENTE) -->
+                <div class="catalog-category">
+                    <label>Televisor</label>
+                    <div class="catalog-options">
+                        <button class="catalog-btn tv-btn active" onclick="toggleTv('none', this)">Sin TV</button>
+                        <button class="catalog-btn tv-btn" onclick="toggleTv('Tv.png', this)">Agregar TV</button>
+                    </div>
+                </div>
+
                 <div class="catalog-category">
                     <label>Pared (Wall Panels WPC)</label>
                     <div class="catalog-options">
@@ -173,6 +182,9 @@
 
                 <!-- Capa del Mueble Aéreo Blanco PNG transparente -->
                 <img id="floatingFurniture" class="floating-furniture hidden" src="" alt="Mueble Aéreo Blanco">
+
+                <!-- Capa del Televisor PNG transparente -->
+                <img id="floatingTv" class="floating-tv hidden" src="" alt="Televisor">
             </div>
         </div>
     </div>
