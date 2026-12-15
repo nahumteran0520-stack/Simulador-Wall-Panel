@@ -15,6 +15,32 @@ function changeBackgroundWall(wallType, btn) {
     }
 }
 
+// Función para cambiar el Mueble de TV
+function changeFurniture(furnitureType, btn) {
+    document.querySelectorAll('.furniture-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const floatingFurniture = document.getElementById('floatingFurniture');
+    if (!floatingFurniture) return;
+
+    if (furnitureType === 'default') {
+        // Vuelve al mueble original incluido en mueble-tv.png
+        floatingFurniture.classList.add('hidden');
+        floatingFurniture.src = '';
+    } else {
+        // Muestra el nuevo mueble aéreo superpuesto
+        floatingFurniture.src = furnitureType;
+        floatingFurniture.classList.remove('hidden');
+
+        // Si el archivo es .jpg con fondo blanco, aplica el modo multiply para integrarlo
+        if (furnitureType.toLowerCase().endsWith('.jpg') || furnitureType.toLowerCase().endsWith('.jpeg')) {
+            floatingFurniture.classList.add('jpg-blend');
+        } else {
+            floatingFurniture.classList.remove('jpg-blend');
+        }
+    }
+}
+
 // Función para alternar el Ancho del Wall Panel
 function setWallWidth(mode, btn) {
     document.querySelectorAll('.width-btn').forEach(b => b.classList.remove('active'));
@@ -45,14 +71,12 @@ function setWallWidth(mode, btn) {
         if(rightShort) rightShort.style.display = 'block';
     } else if (mode === 'left-only') {
         backgroundWall.classList.add('wall-width-left-only');
-        // Mostrar izquierdas, ocultar derechas
         if(leftLong) leftLong.style.display = 'block';
         if(leftShort) leftShort.style.display = 'block';
         if(rightLong) rightLong.style.display = 'none';
         if(rightShort) rightShort.style.display = 'none';
     } else if (mode === 'right-only') {
         backgroundWall.classList.add('wall-width-right-only');
-        // Ocultar izquierdas, mostrar derechas
         if(leftLong) leftLong.style.display = 'none';
         if(leftShort) leftShort.style.display = 'none';
         if(rightLong) rightLong.style.display = 'block';
@@ -117,13 +141,18 @@ function togglePanelLed(ledType, btn) {
     
     const panel = document.getElementById('centralPanel');
     const ambientGlow = document.getElementById('wallAmbientGlow');
+    const floatingFurniture = document.getElementById('floatingFurniture');
     
     panel.classList.remove('led-warm', 'led-cool');
     if (ambientGlow) ambientGlow.classList.remove('glow-warm', 'glow-cool');
+    if (floatingFurniture) floatingFurniture.classList.remove('warm-tint');
     
     if (ledType === 'warm') {
         panel.classList.add('led-warm');
         if (ambientGlow) ambientGlow.classList.add('glow-warm');
+        if (floatingFurniture && !floatingFurniture.classList.contains('jpg-blend')) {
+            floatingFurniture.classList.add('warm-tint');
+        }
     } else if (ledType === 'cool') {
         panel.classList.add('led-cool');
         if (ambientGlow) ambientGlow.classList.add('glow-cool');
@@ -230,7 +259,7 @@ function registrarAccionEnSheet(accion, producto = "N/A") {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. REGISTRAR APERTURA DE SIMULADOR (solo al abrir el simulador)
+    // 1. REGISTRAR APERTURA DE SIMULADOR
     document.querySelector("button[onclick*=\"simulator\"]")?.addEventListener("click", () => {
         registrarAccionEnSheet("Uso de Simulador", "Apertura de Simulador");
     });
@@ -253,6 +282,14 @@ document.addEventListener("DOMContentLoaded", () => {
         boton.addEventListener("click", (e) => {
             let nombreProducto = e.target.innerText.trim();
             registrarAccionEnSheet("Selección en Simulador", `Wall Panel: ${nombreProducto}`);
+        });
+    });
+
+    // 5. REGISTRAR MUEBLE DE TV
+    document.querySelectorAll(".furniture-btn").forEach(boton => {
+        boton.addEventListener("click", (e) => {
+            let nombreProducto = e.target.innerText.trim();
+            registrarAccionEnSheet("Selección en Simulador", `Mueble TV: ${nombreProducto}`);
         });
     });
 });
