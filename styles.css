@@ -391,44 +391,31 @@ body {
     z-index: 5; 
 }
 
-/* --- MUEBLE AÉREO SUPERPUESTO CON REALISMO FOTOGRÁFICO --- */
+/* --- MUEBLE DE TV INTERCAMBIABLE (PNG TRANSPARENTE) --- */
 .floating-furniture {
     position: absolute;
-    bottom: 11.5%;           /* Posición exacta alineada bajo el televisor */
+    bottom: 13.5%;           /* Altura flotante bajo el televisor */
     left: 50%;
     transform: translateX(-50%);
-    width: 47%;              /* Cubre exactamente el ancho del mueble base */
-    max-width: 720px;
+    width: 45%;              /* Ancho proporcional bajo el televisor */
+    max-width: 680px;
     height: auto;
     z-index: 7;              /* Por encima del foreground-overlay */
     pointer-events: none;
-    transition: all 0.35s ease;
+    transition: all 0.3s ease;
 
-    /* Doble sombra: 1ra de contacto con la pared, 2da de caída hacia el piso */
+    /* Doble sombra realista: contacto con la pared + caída hacia el piso */
     filter: 
-        drop-shadow(0px 3px 4px rgba(0, 0, 0, 0.4)) 
-        drop-shadow(0px 16px 22px rgba(0, 0, 0, 0.3))
-        contrast(1.04)
-        brightness(0.98);
+        drop-shadow(0px 3px 4px rgba(0, 0, 0, 0.45)) 
+        drop-shadow(0px 15px 20px rgba(0, 0, 0, 0.32));
 }
 
-/* Elimina automáticamente el fondo blanco si el archivo es .jpg */
-.floating-furniture.jpg-blend {
-    mix-blend-mode: multiply;
-    filter: 
-        drop-shadow(0px 4px 5px rgba(0, 0, 0, 0.35))
-        drop-shadow(0px 15px 20px rgba(0, 0, 0, 0.25))
-        contrast(1.08)
-        brightness(1.04);
-}
-
-/* Si se activa luz LED cálida en el panel central, el mueble recibe un ligero tono cálido */
+/* Ligero baño cálido cuando se activa luz LED cálida */
 .floating-furniture.warm-tint {
     filter: 
-        drop-shadow(0px 4px 5px rgba(0, 0, 0, 0.45))
-        drop-shadow(0px 16px 22px rgba(0, 0, 0, 0.35))
-        sepia(0.14)
-        brightness(0.98);
+        drop-shadow(0px 4px 5px rgba(0, 0, 0, 0.48)) 
+        drop-shadow(0px 15px 20px rgba(0, 0, 0, 0.35))
+        sepia(0.10);
 }
 
 .floating-furniture.hidden {
