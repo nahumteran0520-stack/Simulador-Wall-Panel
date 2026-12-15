@@ -32,6 +32,23 @@ function changeFurniture(furnitureFile, btn) {
     }
 }
 
+// Función para mostrar u ocultar el Televisor (Tv.png transparente)
+function toggleTv(tvFile, btn) {
+    document.querySelectorAll('.tv-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const floatingTv = document.getElementById('floatingTv');
+    if (!floatingTv) return;
+
+    if (tvFile === 'none') {
+        floatingTv.classList.add('hidden');
+        floatingTv.src = '';
+    } else {
+        floatingTv.src = tvFile;
+        floatingTv.classList.remove('hidden');
+    }
+}
+
 // Función para alternar el Ancho del Wall Panel
 function setWallWidth(mode, btn) {
     document.querySelectorAll('.width-btn').forEach(b => b.classList.remove('active'));
@@ -233,7 +250,9 @@ function calculatePanels() {
 // --- CONFIGURACIÓN DE GOOGLE SHEETS ---
 const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwN4ZJe2ZJ3tBU2VFbCouyhLrTz1W0vtnvAMvAtNSQsRu3630BgpnaDk8eNUZk4vCDtwQ/exec";
 
-function registrarAccionEnSheet(accion, producto = "N/A") {
+function registrarAccionEnSheet(categoria, detalle) {
+    if (!WEB_APP_URL || WEB_APP_URL.includes("TU_URL")) return;
+
     fetch(WEB_APP_URL, {
         method: "POST",
         mode: "no-cors",
@@ -241,44 +260,65 @@ function registrarAccionEnSheet(accion, producto = "N/A") {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            accion: accion,
-            producto: producto
+            categoria: categoria,
+            detalle: detalle,
+            timestamp: new Date().toLocaleString()
         })
-    }).catch(error => console.error("Error al registrar estadística:", error));
+    }).catch(() => {});
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. REGISTRAR APERTURA DE SIMULADOR
-    document.querySelector("button[onclick*=\"simulator\"]")?.addEventListener("click", () => {
-        registrarAccionEnSheet("Uso de Simulador", "Apertura de Simulador");
-    });
-
-    // 2. REGISTRAR APERTURA DE CALCULADORA
-    document.querySelector("button[onclick*=\"calculator\"]")?.addEventListener("click", () => {
-        registrarAccionEnSheet("Uso de Calculadora", "Apertura de Calculadora");
-    });
-
-    // 3. REGISTRAR PANEL SPC
     document.querySelectorAll(".tex-btn").forEach(boton => {
         boton.addEventListener("click", (e) => {
-            let nombreProducto = e.target.innerText.trim();
-            registrarAccionEnSheet("Selección en Simulador", `Panel SPC: ${nombreProducto}`);
+            registrarAccionEnSheet("Selección en Simulador", `Panel Central: ${e.target.innerText.trim()}`);
         });
     });
 
-    // 4. REGISTRAR WALL PANEL
-    document.querySelectorAll(".wpc-btn").forEach(boton => {
+    document.querySelectorAll(".orient-btn").forEach(boton => {
         boton.addEventListener("click", (e) => {
-            let nombreProducto = e.target.innerText.trim();
-            registrarAccionEnSheet("Selección en Simulador", `Wall Panel: ${nombreProducto}`);
+            registrarAccionEnSheet("Selección en Simulador", `Orientación: ${e.target.innerText.trim()}`);
         });
     });
 
-    // 5. REGISTRAR MUEBLE DE TV
     document.querySelectorAll(".furniture-btn").forEach(boton => {
         boton.addEventListener("click", (e) => {
-            let nombreProducto = e.target.innerText.trim();
-            registrarAccionEnSheet("Selección en Simulador", `Mueble TV: ${nombreProducto}`);
+            registrarAccionEnSheet("Selección en Simulador", `Mueble: ${e.target.innerText.trim()}`);
+        });
+    });
+
+    document.querySelectorAll(".tv-btn").forEach(boton => {
+        boton.addEventListener("click", (e) => {
+            registrarAccionEnSheet("Selección en Simulador", `Televisor: ${e.target.innerText.trim()}`);
+        });
+    });
+
+    document.querySelectorAll(".wpc-btn").forEach(boton => {
+        boton.addEventListener("click", (e) => {
+            registrarAccionEnSheet("Selección en Simulador", `Pared WPC: ${e.target.innerText.trim()}`);
+        });
+    });
+
+    document.querySelectorAll(".width-btn").forEach(boton => {
+        boton.addEventListener("click", (e) => {
+            registrarAccionEnSheet("Selección en Simulador", `Ancho WPC: ${e.target.innerText.trim()}`);
+        });
+    });
+
+    document.querySelectorAll(".paint-btn").forEach(boton => {
+        boton.addEventListener("click", (e) => {
+            registrarAccionEnSheet("Selección en Simulador", `Pintura Fondo: ${e.target.innerText.trim()}`);
+        });
+    });
+
+    document.querySelectorAll(".panel-led-btn").forEach(boton => {
+        boton.addEventListener("click", (e) => {
+            registrarAccionEnSheet("Selección en Simulador", `Luz Panel Central: ${e.target.innerText.trim()}`);
+        });
+    });
+
+    document.querySelectorAll(".side-led-btn").forEach(boton => {
+        boton.addEventListener("click", (e) => {
+            registrarAccionEnSheet("Selección en Simulador", `Luz Lateral WPC: ${e.target.innerText.trim()}`);
         });
     });
 });
