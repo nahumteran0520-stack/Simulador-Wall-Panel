@@ -391,24 +391,41 @@ body {
     z-index: 5; 
 }
 
-/* --- MUEBLE AÉREO PNG TRANSPARENTE --- */
+/* --- MUEBLE AÉREO CON INTEGRACIÓN VISUAL SUAVE --- */
 .floating-furniture {
     position: absolute;
-    bottom: 1%;
+    bottom: -1%;
     left: 50%;
     transform: translateX(-50%);
-    width: 53%;
+    width: 56%;
     max-width: 820px;
     height: auto;
     z-index: 7;
     pointer-events: none;
+    border-radius: 2px;
     transition: all 0.3s ease;
 
+    /* Sombra difusa y natural sin borde duro tipo "pegatina" */
     filter:
-        drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.55))
-        drop-shadow(0px 14px 22px rgba(0, 0, 0, 0.25))
-        contrast(1.04)
-        brightness(0.99);
+        drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.28))
+        drop-shadow(0px 18px 26px rgba(0, 0, 0, 0.18))
+        contrast(0.97)
+        brightness(0.96)
+        saturate(0.92);
+}
+
+.floating-furniture.warm-tint {
+    filter:
+        drop-shadow(0px 3px 4px rgba(0, 0, 0, 0.30))
+        drop-shadow(0px 18px 26px rgba(0, 0, 0, 0.22))
+        contrast(0.97)
+        brightness(0.96)
+        saturate(0.95)
+        sepia(0.12);
+}
+
+.floating-furniture.hidden {
+    display: none;
 }
 
     /* Doble sombra realista: contacto pegado a la pared + caída suave hacia el piso */
