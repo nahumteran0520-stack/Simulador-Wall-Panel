@@ -392,13 +392,13 @@ body {
     z-index: 5; 
 }
 
-/* --- MUEBLE AÉREO CON PUNTO MEDIO NATURAL --- */
+/* --- MUEBLE AÉREO ALARGADO HACIA LOS LADOS SIN CRECER DE ALTO --- */
 .floating-furniture {
     position: absolute;
     bottom: -12%;
     left: 50%;
-    transform: translateX(-50%);
-    width: 62%;
+    transform: translateX(-50%) scaleX(1.18);
+    width: 56%;
     max-width: 820px;
     height: auto;
     z-index: 7;
