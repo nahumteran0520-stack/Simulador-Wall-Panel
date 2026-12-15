@@ -429,13 +429,14 @@ body {
 }
 
 /* --- TELEVISOR PNG TRANSPARENTE CENTRADO SOBRE EL MUEBLE --- */
+/* --- TELEVISOR PNG TRANSPARENTE JUSTO ENCIMA DEL MUEBLE --- */
 .floating-tv {
     position: absolute;
-    bottom: 13%;             /* Centrado justo encima del mueble aéreo */
+    bottom: 28%;             /* Más arriba, justo sobre la cubierta del mueble */
     left: 50%;
     transform: translateX(-50%);
-    width: 34%;              /* Proporcional al ancho del mueble */
-    max-width: 540px;
+    width: 31%;              /* Proporción equilibrada sobre el mueble */
+    max-width: 480px;
     height: auto;
     z-index: 8;              /* Por encima del mueble aéreo */
     pointer-events: none;
@@ -444,6 +445,11 @@ body {
     filter:
         drop-shadow(0px 3px 5px rgba(0, 0, 0, 0.38))
         drop-shadow(0px 14px 22px rgba(0, 0, 0, 0.22));
+}
+
+.floating-tv.hidden {
+    display: none;
+}
 }
 
 .floating-tv.hidden {
