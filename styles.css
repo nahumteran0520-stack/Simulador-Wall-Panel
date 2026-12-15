@@ -394,10 +394,10 @@ body {
 /* --- MUEBLE AÉREO PNG TRANSPARENTE --- */
 .floating-furniture {
     position: absolute;
-    bottom: 13.5%;           /* Altura flotante bajo el centro del muro */
+    bottom: 8.5%;           /* Altura flotante bajo el centro del muro */
     left: 50%;
     transform: translateX(-50%);
-    width: 45%;              /* Ancho proporcional en la escena */
+    width: 53%;              /* Ancho proporcional en la escena */
     max-width: 680px;
     height: auto;
     z-index: 7;              /* Por encima de la capa base y luces */
