@@ -376,7 +376,7 @@ body {
 }
 
 .central-panel.vertical { width: 34%; height: 72%; top: 16%; }
-.central-panel.horizontal { width: 52%; height: 42%; top: 30%; }
+.central-panel.horizontal { width: 52%; height: 46%; top: 20%; }
 
 .foreground-overlay {
     position: absolute;
