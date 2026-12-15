@@ -391,7 +391,7 @@ body {
     z-index: 5; 
 }
 
-/* --- MUEBLE DE TV INTERCAMBIABLE (PNG TRANSPARENTE) --- */
+/* --- MUEBLE AÉREO SUPERPUESTO CON REALISMO FOTOGRÁFICO --- */
 .floating-furniture {
     position: absolute;
     bottom: 13.5%;           /* Altura flotante bajo el televisor */
@@ -402,19 +402,24 @@ body {
     height: auto;
     z-index: 7;              /* Por encima del foreground-overlay */
     pointer-events: none;
+    mix-blend-mode: multiply; /* Fusiona el fondo blanco del .jpg con la escena */
     transition: all 0.3s ease;
 
-    /* Doble sombra realista: contacto con la pared + caída hacia el piso */
+    /* Doble sombra realista: contacto pegado a la pared + caída suave hacia el piso */
     filter: 
-        drop-shadow(0px 3px 4px rgba(0, 0, 0, 0.45)) 
-        drop-shadow(0px 15px 20px rgba(0, 0, 0, 0.32));
+        drop-shadow(0px 3px 4px rgba(0, 0, 0, 0.35)) 
+        drop-shadow(0px 14px 18px rgba(0, 0, 0, 0.22))
+        contrast(1.08)
+        brightness(1.04);
 }
 
 /* Ligero baño cálido cuando se activa luz LED cálida */
 .floating-furniture.warm-tint {
     filter: 
-        drop-shadow(0px 4px 5px rgba(0, 0, 0, 0.48)) 
-        drop-shadow(0px 15px 20px rgba(0, 0, 0, 0.35))
+        drop-shadow(0px 4px 5px rgba(0, 0, 0, 0.4)) 
+        drop-shadow(0px 15px 20px rgba(0, 0, 0, 0.28))
+        contrast(1.08)
+        brightness(1.02)
         sepia(0.10);
 }
 
