@@ -15,29 +15,20 @@ function changeBackgroundWall(wallType, btn) {
     }
 }
 
-// Función para cambiar el Mueble de TV
-function changeFurniture(furnitureType, btn) {
+// Función para cambiar el Mueble de TV (PNG transparente)
+function changeFurniture(furnitureFile, btn) {
     document.querySelectorAll('.furniture-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
 
     const floatingFurniture = document.getElementById('floatingFurniture');
     if (!floatingFurniture) return;
 
-    if (furnitureType === 'default') {
-        // Vuelve al mueble original incluido en mueble-tv.png
+    if (furnitureFile === 'none') {
         floatingFurniture.classList.add('hidden');
         floatingFurniture.src = '';
     } else {
-        // Muestra el nuevo mueble aéreo superpuesto
-        floatingFurniture.src = furnitureType;
+        floatingFurniture.src = furnitureFile;
         floatingFurniture.classList.remove('hidden');
-
-        // Si el archivo es .jpg con fondo blanco, aplica el modo multiply para integrarlo
-        if (furnitureType.toLowerCase().endsWith('.jpg') || furnitureType.toLowerCase().endsWith('.jpeg')) {
-            floatingFurniture.classList.add('jpg-blend');
-        } else {
-            floatingFurniture.classList.remove('jpg-blend');
-        }
     }
 }
 
@@ -150,9 +141,7 @@ function togglePanelLed(ledType, btn) {
     if (ledType === 'warm') {
         panel.classList.add('led-warm');
         if (ambientGlow) ambientGlow.classList.add('glow-warm');
-        if (floatingFurniture && !floatingFurniture.classList.contains('jpg-blend')) {
-            floatingFurniture.classList.add('warm-tint');
-        }
+        if (floatingFurniture) floatingFurniture.classList.add('warm-tint');
     } else if (ledType === 'cool') {
         panel.classList.add('led-cool');
         if (ambientGlow) ambientGlow.classList.add('glow-cool');
