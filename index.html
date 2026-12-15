@@ -1,4 +1,4 @@
-     <!DOCTYPE html>
+   <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -91,13 +91,12 @@
                     </div>
                 </div>
 
-                <!-- CATEGORÍA: MUEBLE DE TV (IMÁGENES PNG TRANSPARENTES) -->
+                <!-- CATEGORÍA: MUEBLE DE TV -->
                 <div class="catalog-category">
                     <label>Mueble de TV</label>
                     <div class="catalog-options">
-                        <button class="catalog-btn furniture-btn active" onclick="changeFurniture('mueble-madera.png', this)">Mueble Madera</button>
-                        <button class="catalog-btn furniture-btn" onclick="changeFurniture('mueble-aereo.png', this)">Mueble Aéreo Blanco</button>
-                        <button class="catalog-btn furniture-btn" onclick="changeFurniture('none', this)">Sin Mueble</button>
+                        <button class="catalog-btn furniture-btn active" onclick="changeFurniture('none', this)">Sin Mueble</button>
+                        <button class="catalog-btn furniture-btn" onclick="changeFurniture('mueble-aereo.jpg', this)">Mueble Aéreo Blanco</button>
                     </div>
                 </div>
 
@@ -169,11 +168,11 @@
                 <div class="wall-led-light right-short" id="rightShort"></div>
                 <div class="central-panel vertical" id="centralPanel"></div>
                 
-                <!-- Capa fija del Televisor (solo el TV transparente) -->
+                <!-- Capa base con el hueco central -->
                 <div class="foreground-overlay" id="foregroundOverlay"></div>
 
-                <!-- Capa intercambiable del Mueble de TV (PNG transparente) -->
-                <img id="floatingFurniture" class="floating-furniture" src="mueble-madera.png" alt="Mueble de TV">
+                <!-- Capa del Mueble Aéreo Blanco -->
+                <img id="floatingFurniture" class="floating-furniture hidden" src="" alt="Mueble Aéreo Blanco">
             </div>
         </div>
     </div>
