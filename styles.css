@@ -391,7 +391,7 @@ body {
     z-index: 5; 
 }
 
-/* --- MUEBLE AÉREO CON INTEGRACIÓN VISUAL SUAVE --- */
+/* --- MUEBLE AÉREO CON BRILLO SUAVIZADO --- */
 .floating-furniture {
     position: absolute;
     bottom: -12%;
@@ -405,23 +405,22 @@ body {
     border-radius: 2px;
     transition: all 0.3s ease;
 
-    /* Sombra difusa y natural sin borde duro tipo "pegatina" */
     filter:
-        drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.28))
-        drop-shadow(0px 18px 26px rgba(0, 0, 0, 0.18))
-        contrast(0.97)
-        brightness(0.96)
-        saturate(0.92);
+        drop-shadow(0px 3px 5px rgba(0, 0, 0, 0.36))
+        drop-shadow(0px 18px 24px rgba(0, 0, 0, 0.22))
+        brightness(0.87)
+        contrast(1.04)
+        saturate(0.95);
 }
 
 .floating-furniture.warm-tint {
     filter:
-        drop-shadow(0px 3px 4px rgba(0, 0, 0, 0.30))
-        drop-shadow(0px 18px 26px rgba(0, 0, 0, 0.22))
-        contrast(0.97)
-        brightness(0.96)
-        saturate(0.95)
-        sepia(0.12);
+        drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.38))
+        drop-shadow(0px 18px 24px rgba(0, 0, 0, 0.25))
+        brightness(0.86)
+        contrast(1.05)
+        saturate(1.02)
+        sepia(0.14);
 }
 
 .floating-furniture.hidden {
