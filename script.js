@@ -9,7 +9,8 @@ let activeFurnitureTarget = 'primary';
 const furnitureBaseDefaults = {
     'mueble-blanco': { bottom: -12, x: 0 },
     'mueble-bardolino': { bottom: -9, x: 0 },
-    'centro-aereo-tv': { bottom: 6, x: 0 }
+    'centro-aereo-tv': { bottom: 6, x: 0 },
+    'modulo-aereo': { bottom: 4, x: 0 }
 };
 
 const furnitureState = {
@@ -31,6 +32,7 @@ function getFurnitureClassByFile(furnitureFile) {
     if (!furnitureFile) return 'mueble-blanco';
     if (furnitureFile.includes('bardolino')) return 'mueble-bardolino';
     if (furnitureFile.includes('centro')) return 'centro-aereo-tv';
+    if (furnitureFile.includes('modulo')) return 'modulo-aereo';
     return 'mueble-blanco';
 }
 
@@ -219,7 +221,7 @@ function changeFurniture(furnitureFile, btn) {
     const targetEl = useSecondary && secondaryFurniture ? secondaryFurniture : primaryFurniture;
     const targetKey = targetEl === secondaryFurniture ? 'secondary' : 'primary';
 
-    targetEl.classList.remove('mueble-blanco', 'mueble-bardolino', 'centro-aereo-tv');
+    targetEl.classList.remove('mueble-blanco', 'mueble-bardolino', 'centro-aereo-tv', 'modulo-aereo');
     const modelClass = getFurnitureClassByFile(furnitureFile);
     targetEl.classList.add(modelClass);
 
@@ -410,126 +412,4 @@ function switchScreen(screenName) {
     }
 
     if (screenName === 'home') {
-        document.getElementById('home-screen').classList.add('active');
-    } else if (screenName === 'calculator') {
-        document.getElementById('calculator-screen').classList.add('active');
-    } else if (screenName === 'simulator') {
-        document.getElementById('simulator-screen').classList.add('active');
-    }
-}
-
-function calculatePanels() {
-    registrarAccionEnSheet("Uso de Calculadora", "Cálculo de Materiales");
-    
-    const heightInput = document.getElementById('wallHeight').value;
-    const widthInput = document.getElementById('wallWidth').value;
-
-    const height = parseFloat(heightInput);
-    const width = parseFloat(widthInput);
-
-    if (isNaN(height) || isNaN(width) || height <= 0 || width <= 0) {
-        alert('Por favor, ingresa medidas válidas mayores a cero.');
-        return;
-    }
-
-    const totalArea = height * width;
-    const pvcSheetArea = 2.97;
-
-    if (totalArea <= pvcSheetArea) {
-        alert('La pared es muy pequeña para esta configuración (debe ser mayor al área de la lámina central de PVC de 2.97 m²).');
-        return;
-    }
-
-    const remainingArea = totalArea - pvcSheetArea;
-    const wallPanelCoverage = 0.46;
-    const exactWallPanels = remainingArea / wallPanelCoverage;
-    const roundedWallPanels = Math.ceil(exactWallPanels); 
-
-    const panelsWithWaste = Math.ceil(roundedWallPanels * 1.05);
-
-    document.getElementById('res-area').textContent = totalArea.toFixed(2);
-    document.getElementById('res-panels').textContent = `1 Lámina de PVC Central (2.97 m²) + ${roundedWallPanels} Wall Panels (${remainingArea.toFixed(2)} m² restantes)`;
-    document.getElementById('res-panels-extra').textContent = panelsWithWaste + ' piezas';
-
-    document.getElementById('calc-results').classList.remove('hidden');
-}
-
-// --- CONFIGURACIÓN DE GOOGLE SHEETS ---
-const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwN4ZJe2ZJ3tBU2VFbCouyhLrTz1W0vtnvAMvAtNSQsRu3630BgpnaDk8eNUZk4vCDtwQ/exec";
-
-function registrarAccionEnSheet(categoria, detalle) {
-    if (!WEB_APP_URL || WEB_APP_URL.includes("TU_URL")) return;
-
-    fetch(WEB_APP_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            categoria: categoria,
-            detalle: detalle,
-            timestamp: new Date().toLocaleString()
-        })
-    }).catch(() => {});
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    actualizarVisibilidadLucesLaterales();
-    enableFurnitureDrag(document.getElementById('floatingFurniture'), 'primary');
-    enableFurnitureDrag(document.getElementById('floatingFurnitureSecondary'), 'secondary');
-
-    document.querySelectorAll(".tex-btn").forEach(boton => {
-        boton.addEventListener("click", (e) => {
-            registrarAccionEnSheet("Selección en Simulador", `Panel Central: ${e.target.innerText.trim()}`);
-        });
-    });
-
-    document.querySelectorAll(".orient-btn").forEach(boton => {
-        boton.addEventListener("click", (e) => {
-            registrarAccionEnSheet("Selección en Simulador", `Orientación: ${e.target.innerText.trim()}`);
-        });
-    });
-
-    document.querySelectorAll(".furniture-btn").forEach(boton => {
-        boton.addEventListener("click", (e) => {
-            registrarAccionEnSheet("Selección en Simulador", `Mueble: ${e.target.innerText.trim()}`);
-        });
-    });
-
-    document.querySelectorAll(".tv-btn").forEach(boton => {
-        boton.addEventListener("click", (e) => {
-            registrarAccionEnSheet("Selección en Simulador", `Televisor: ${e.target.innerText.trim()}`);
-        });
-    });
-
-    document.querySelectorAll(".wpc-btn").forEach(boton => {
-        boton.addEventListener("click", (e) => {
-            registrarAccionEnSheet("Selección en Simulador", `Pared WPC: ${e.target.innerText.trim()}`);
-        });
-    });
-
-    document.querySelectorAll(".width-btn").forEach(boton => {
-        boton.addEventListener("click", (e) => {
-            registrarAccionEnSheet("Selección en Simulador", `Ancho WPC: ${e.target.innerText.trim()}`);
-        });
-    });
-
-    document.querySelectorAll(".paint-btn").forEach(boton => {
-        boton.addEventListener("click", (e) => {
-            registrarAccionEnSheet("Selección en Simulador", `Pintura Fondo: ${e.target.innerText.trim()}`);
-        });
-    });
-
-    document.querySelectorAll(".panel-led-btn").forEach(boton => {
-        boton.addEventListener("click", (e) => {
-            registrarAccionEnSheet("Selección en Simulador", `Luz Panel Central: ${e.target.innerText.trim()}`);
-        });
-    });
-
-    document.querySelectorAll(".side-led-btn").forEach(boton => {
-        boton.addEventListener("click", (e) => {
-            registrarAccionEnSheet("Selección en Simulador", `Luz Lateral WPC: ${e.target.innerText.trim()}`);
-        });
-    });
-});
+        document.getElementById('home-screen').classList.add('
