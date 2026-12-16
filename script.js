@@ -3,6 +3,121 @@ let currentOrientation = 'vertical';
 let currentWallType = 'blanco';
 let currentWallWidthMode = 'full';
 
+let combineFurnitureMode = false;
+let activeFurnitureTarget = 'primary';
+
+const furnitureBaseDefaults = {
+    'mueble-blanco': { bottom: -12, scale: 100 },
+    'mueble-bardolino': { bottom: -9, scale: 100 },
+    'centro-aereo-tv': { bottom: 6, scale: 100 }
+};
+
+const furnitureState = {
+    primary: { bottom: -12, scale: 100 },
+    secondary: { bottom: 6, scale: 100 }
+};
+
+function getFurnitureClassByFile(furnitureFile) {
+    if (!furnitureFile) return 'mueble-blanco';
+    if (furnitureFile.includes('bardolino')) return 'mueble-bardolino';
+    if (furnitureFile.includes('centro')) return 'centro-aereo-tv';
+    return 'mueble-blanco';
+}
+
+function getDefaultForFile(furnitureFile) {
+    const cls = getFurnitureClassByFile(furnitureFile);
+    return furnitureBaseDefaults[cls] || { bottom: -12, scale: 100 };
+}
+
+function applyFurnitureVisuals(el, state) {
+    if (!el || !state) return;
+    el.style.setProperty('--furn-bottom', `${state.bottom}%`);
+    el.style.setProperty('--furn-scale-custom', (state.scale / 100).toFixed(2));
+}
+
+function syncSlidersToActiveTarget() {
+    const state = furnitureState[activeFurnitureTarget];
+    const bottomSlider = document.getElementById('furnitureBottomSlider');
+    const scaleSlider = document.getElementById('furnitureScaleSlider');
+    const bottomVal = document.getElementById('furnitureBottomValue');
+    const scaleVal = document.getElementById('furnitureScaleValue');
+
+    if (bottomSlider && state) bottomSlider.value = state.bottom;
+    if (scaleSlider && state) scaleSlider.value = state.scale;
+    if (bottomVal && state) bottomVal.textContent = `${state.bottom}%`;
+    if (scaleVal && state) scaleVal.textContent = `${state.scale}%`;
+}
+
+function toggleCombineFurniture(btn) {
+    combineFurnitureMode = !combineFurnitureMode;
+    const combineBtn = btn || document.getElementById('combineFurnitureBtn');
+    const selectorRow = document.getElementById('furnitureTargetSelector');
+    const secondaryEl = document.getElementById('floatingFurnitureSecondary');
+
+    if (combineBtn) {
+        combineBtn.textContent = combineFurnitureMode ? 'Combinar 2º Mueble: ON' : 'Combinar 2º Mueble: OFF';
+        combineBtn.classList.toggle('active', combineFurnitureMode);
+    }
+
+    if (selectorRow) {
+        selectorRow.classList.toggle('hidden', !combineFurnitureMode);
+    }
+
+    if (!combineFurnitureMode) {
+        activeFurnitureTarget = 'primary';
+        if (secondaryEl) {
+            secondaryEl.classList.add('hidden');
+            secondaryEl.src = '';
+        }
+        const primaryBtn = document.getElementById('targetPrimaryBtn');
+        const secondaryBtn = document.getElementById('targetSecondaryBtn');
+        if (primaryBtn) primaryBtn.classList.add('active');
+        if (secondaryBtn) secondaryBtn.classList.remove('active');
+        syncSlidersToActiveTarget();
+    }
+}
+
+function selectFurnitureTarget(target, btn) {
+    activeFurnitureTarget = target;
+    document.querySelectorAll('.target-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    syncSlidersToActiveTarget();
+}
+
+function updateFurnitureTransform() {
+    const bottomSlider = document.getElementById('furnitureBottomSlider');
+    const scaleSlider = document.getElementById('furnitureScaleSlider');
+    const bottomVal = document.getElementById('furnitureBottomValue');
+    const scaleVal = document.getElementById('furnitureScaleValue');
+
+    const bottom = bottomSlider ? parseInt(bottomSlider.value, 10) : 0;
+    const scale = scaleSlider ? parseInt(scaleSlider.value, 10) : 100;
+
+    furnitureState[activeFurnitureTarget] = { bottom, scale };
+
+    if (bottomVal) bottomVal.textContent = `${bottom}%`;
+    if (scaleVal) scaleVal.textContent = `${scale}%`;
+
+    const targetEl = activeFurnitureTarget === 'secondary'
+        ? document.getElementById('floatingFurnitureSecondary')
+        : document.getElementById('floatingFurniture');
+
+    applyFurnitureVisuals(targetEl, furnitureState[activeFurnitureTarget]);
+}
+
+function resetFurnitureCustomization() {
+    const targetEl = activeFurnitureTarget === 'secondary'
+        ? document.getElementById('floatingFurnitureSecondary')
+        : document.getElementById('floatingFurniture');
+
+    const file = targetEl ? targetEl.getAttribute('src') : '';
+    const defaults = getDefaultForFile(file);
+
+    furnitureState[activeFurnitureTarget] = { bottom: defaults.bottom, scale: defaults.scale };
+    syncSlidersToActiveTarget();
+    applyFurnitureVisuals(targetEl, furnitureState[activeFurnitureTarget]);
+}
+
 function actualizarVisibilidadLucesLaterales() {
     const leftLong = document.getElementById('leftLong');
     const leftShort = document.getElementById('leftShort');
@@ -35,31 +150,68 @@ function changeBackgroundWall(wallType, btn) {
     actualizarVisibilidadLucesLaterales();
 }
 
-// Función para cambiar el Mueble de TV (PNG transparente) con dimensiones por modelo
+// Función para cambiar el Mueble de TV (PNG transparente) con dimensiones por modelo y soporte para 2 muebles
 function changeFurniture(furnitureFile, btn) {
-    document.querySelectorAll('.furniture-btn').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
+    if (!combineFurnitureMode) {
+        document.querySelectorAll('.furniture-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+    } else if (btn) {
+        btn.classList.add('active');
+    }
 
-    const floatingFurniture = document.getElementById('floatingFurniture');
-    if (!floatingFurniture) return;
-
-    floatingFurniture.classList.remove('mueble-blanco', 'mueble-bardolino', 'centro-aereo-tv');
+    const primaryFurniture = document.getElementById('floatingFurniture');
+    const secondaryFurniture = document.getElementById('floatingFurnitureSecondary');
+    if (!primaryFurniture) return;
 
     if (furnitureFile === 'none') {
-        floatingFurniture.classList.add('hidden');
-        floatingFurniture.src = '';
-    } else {
-        floatingFurniture.src = furnitureFile;
-        floatingFurniture.classList.remove('hidden');
-
-        if (furnitureFile.includes('bardolino')) {
-            floatingFurniture.classList.add('mueble-bardolino');
-        } else if (furnitureFile.includes('centro')) {
-            floatingFurniture.classList.add('centro-aereo-tv');
-            changeTexture('none', null);
-        } else {
-            floatingFurniture.classList.add('mueble-blanco');
+        if (combineFurnitureMode && activeFurnitureTarget === 'secondary' && secondaryFurniture) {
+            secondaryFurniture.classList.add('hidden');
+            secondaryFurniture.src = '';
+            return;
         }
+        primaryFurniture.classList.add('hidden');
+        primaryFurniture.src = '';
+        if (secondaryFurniture) {
+            secondaryFurniture.classList.add('hidden');
+            secondaryFurniture.src = '';
+        }
+        return;
+    }
+
+    const useSecondary = combineFurnitureMode && primaryFurniture.src && !primaryFurniture.classList.contains('hidden');
+    const targetEl = useSecondary && secondaryFurniture ? secondaryFurniture : primaryFurniture;
+    const targetKey = targetEl === secondaryFurniture ? 'secondary' : 'primary';
+
+    targetEl.classList.remove('mueble-blanco', 'mueble-bardolino', 'centro-aereo-tv');
+    const modelClass = getFurnitureClassByFile(furnitureFile);
+    targetEl.classList.add(modelClass);
+
+    const defaults = getDefaultForFile(furnitureFile);
+    furnitureState[targetKey] = {
+        bottom: targetKey === 'secondary' ? Math.min(defaults.bottom + 8, 30) : defaults.bottom,
+        scale: defaults.scale
+    };
+
+    targetEl.src = furnitureFile;
+    targetEl.classList.remove('hidden');
+    applyFurnitureVisuals(targetEl, furnitureState[targetKey]);
+
+    if (targetKey === 'secondary') {
+        activeFurnitureTarget = 'secondary';
+        document.querySelectorAll('.target-btn').forEach(b => b.classList.remove('active'));
+        const secBtn = document.getElementById('targetSecondaryBtn');
+        if (secBtn) secBtn.classList.add('active');
+    } else {
+        activeFurnitureTarget = 'primary';
+        document.querySelectorAll('.target-btn').forEach(b => b.classList.remove('active'));
+        const priBtn = document.getElementById('targetPrimaryBtn');
+        if (priBtn) priBtn.classList.add('active');
+    }
+
+    syncSlidersToActiveTarget();
+
+    if (furnitureFile.includes('centro')) {
+        changeTexture('none', null);
     }
 }
 
@@ -176,15 +328,18 @@ function togglePanelLed(ledType, btn) {
     const panel = document.getElementById('centralPanel');
     const ambientGlow = document.getElementById('wallAmbientGlow');
     const floatingFurniture = document.getElementById('floatingFurniture');
+    const floatingFurnitureSecondary = document.getElementById('floatingFurnitureSecondary');
     
     panel.classList.remove('led-warm', 'led-cool');
     if (ambientGlow) ambientGlow.classList.remove('glow-warm', 'glow-cool');
     if (floatingFurniture) floatingFurniture.classList.remove('warm-tint');
+    if (floatingFurnitureSecondary) floatingFurnitureSecondary.classList.remove('warm-tint');
     
     if (ledType === 'warm') {
         panel.classList.add('led-warm');
         if (ambientGlow) ambientGlow.classList.add('glow-warm');
         if (floatingFurniture) floatingFurniture.classList.add('warm-tint');
+        if (floatingFurnitureSecondary) floatingFurnitureSecondary.classList.add('warm-tint');
     } else if (ledType === 'cool') {
         panel.classList.add('led-cool');
         if (ambientGlow) ambientGlow.classList.add('glow-cool');
@@ -295,6 +450,7 @@ function registrarAccionEnSheet(categoria, detalle) {
 
 document.addEventListener("DOMContentLoaded", () => {
     actualizarVisibilidadLucesLaterales();
+    syncSlidersToActiveTarget();
 
     document.querySelectorAll(".tex-btn").forEach(boton => {
         boton.addEventListener("click", (e) => {
