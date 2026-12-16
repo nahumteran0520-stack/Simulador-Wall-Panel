@@ -7,14 +7,24 @@ let combineFurnitureMode = false;
 let activeFurnitureTarget = 'primary';
 
 const furnitureBaseDefaults = {
-    'mueble-blanco': { bottom: -12, scale: 100 },
-    'mueble-bardolino': { bottom: -9, scale: 100 },
-    'centro-aereo-tv': { bottom: 6, scale: 100 }
+    'mueble-blanco': { bottom: -12, x: 0 },
+    'mueble-bardolino': { bottom: -9, x: 0 },
+    'centro-aereo-tv': { bottom: 6, x: 0 }
 };
 
 const furnitureState = {
-    primary: { bottom: -12, scale: 100 },
-    secondary: { bottom: 6, scale: 100 }
+    primary: { bottom: -12, x: 0 },
+    secondary: { bottom: 6, x: 0 }
+};
+
+let dragInfo = {
+    active: false,
+    targetKey: null,
+    el: null,
+    startClientX: 0,
+    startClientY: 0,
+    startX: 0,
+    startBottom: 0
 };
 
 function getFurnitureClassByFile(furnitureFile) {
@@ -26,26 +36,20 @@ function getFurnitureClassByFile(furnitureFile) {
 
 function getDefaultForFile(furnitureFile) {
     const cls = getFurnitureClassByFile(furnitureFile);
-    return furnitureBaseDefaults[cls] || { bottom: -12, scale: 100 };
+    return furnitureBaseDefaults[cls] || { bottom: -12, x: 0 };
 }
 
-function applyFurnitureVisuals(el, state) {
+function applyFurniturePosition(el, state) {
     if (!el || !state) return;
-    el.style.setProperty('--furn-bottom', `${state.bottom}%`);
-    el.style.setProperty('--furn-scale-custom', (state.scale / 100).toFixed(2));
+    el.style.setProperty('--furn-bottom', `${state.bottom.toFixed(1)}%`);
+    el.style.setProperty('--furn-x', `${state.x.toFixed(1)}%`);
 }
 
-function syncSlidersToActiveTarget() {
-    const state = furnitureState[activeFurnitureTarget];
-    const bottomSlider = document.getElementById('furnitureBottomSlider');
-    const scaleSlider = document.getElementById('furnitureScaleSlider');
-    const bottomVal = document.getElementById('furnitureBottomValue');
-    const scaleVal = document.getElementById('furnitureScaleValue');
-
-    if (bottomSlider && state) bottomSlider.value = state.bottom;
-    if (scaleSlider && state) scaleSlider.value = state.scale;
-    if (bottomVal && state) bottomVal.textContent = `${state.bottom}%`;
-    if (scaleVal && state) scaleVal.textContent = `${state.scale}%`;
+function syncTargetButtonsUI() {
+    document.querySelectorAll('.target-btn').forEach(b => b.classList.remove('active'));
+    const activeBtnId = activeFurnitureTarget === 'secondary' ? 'targetSecondaryBtn' : 'targetPrimaryBtn';
+    const activeBtn = document.getElementById(activeBtnId);
+    if (activeBtn) activeBtn.classList.add('active');
 }
 
 function toggleCombineFurniture(btn) {
@@ -69,40 +73,18 @@ function toggleCombineFurniture(btn) {
             secondaryEl.classList.add('hidden');
             secondaryEl.src = '';
         }
-        const primaryBtn = document.getElementById('targetPrimaryBtn');
-        const secondaryBtn = document.getElementById('targetSecondaryBtn');
-        if (primaryBtn) primaryBtn.classList.add('active');
-        if (secondaryBtn) secondaryBtn.classList.remove('active');
-        syncSlidersToActiveTarget();
+        syncTargetButtonsUI();
     }
 }
 
 function selectFurnitureTarget(target, btn) {
     activeFurnitureTarget = target;
-    document.querySelectorAll('.target-btn').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-    syncSlidersToActiveTarget();
-}
-
-function updateFurnitureTransform() {
-    const bottomSlider = document.getElementById('furnitureBottomSlider');
-    const scaleSlider = document.getElementById('furnitureScaleSlider');
-    const bottomVal = document.getElementById('furnitureBottomValue');
-    const scaleVal = document.getElementById('furnitureScaleValue');
-
-    const bottom = bottomSlider ? parseInt(bottomSlider.value, 10) : 0;
-    const scale = scaleSlider ? parseInt(scaleSlider.value, 10) : 100;
-
-    furnitureState[activeFurnitureTarget] = { bottom, scale };
-
-    if (bottomVal) bottomVal.textContent = `${bottom}%`;
-    if (scaleVal) scaleVal.textContent = `${scale}%`;
-
-    const targetEl = activeFurnitureTarget === 'secondary'
-        ? document.getElementById('floatingFurnitureSecondary')
-        : document.getElementById('floatingFurniture');
-
-    applyFurnitureVisuals(targetEl, furnitureState[activeFurnitureTarget]);
+    if (btn) {
+        document.querySelectorAll('.target-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    } else {
+        syncTargetButtonsUI();
+    }
 }
 
 function resetFurnitureCustomization() {
@@ -113,9 +95,64 @@ function resetFurnitureCustomization() {
     const file = targetEl ? targetEl.getAttribute('src') : '';
     const defaults = getDefaultForFile(file);
 
-    furnitureState[activeFurnitureTarget] = { bottom: defaults.bottom, scale: defaults.scale };
-    syncSlidersToActiveTarget();
-    applyFurnitureVisuals(targetEl, furnitureState[activeFurnitureTarget]);
+    furnitureState[activeFurnitureTarget] = { bottom: defaults.bottom, x: defaults.x };
+    applyFurniturePosition(targetEl, furnitureState[activeFurnitureTarget]);
+}
+
+function enableFurnitureDrag(el, targetKey) {
+    if (!el) return;
+
+    el.addEventListener('pointerdown', (e) => {
+        if (el.classList.contains('hidden')) return;
+        e.preventDefault();
+
+        activeFurnitureTarget = targetKey;
+        syncTargetButtonsUI();
+
+        dragInfo = {
+            active: true,
+            targetKey,
+            el,
+            startClientX: e.clientX,
+            startClientY: e.clientY,
+            startX: furnitureState[targetKey].x,
+            startBottom: furnitureState[targetKey].bottom
+        };
+
+        el.classList.add('dragging');
+        el.setPointerCapture(e.pointerId);
+    });
+
+    el.addEventListener('pointermove', (e) => {
+        if (!dragInfo.active || dragInfo.targetKey !== targetKey) return;
+
+        const scene = document.getElementById('roomScene');
+        const rect = scene ? scene.getBoundingClientRect() : { width: window.innerWidth, height: window.innerHeight };
+
+        const deltaPxX = e.clientX - dragInfo.startClientX;
+        const deltaPxY = e.clientY - dragInfo.startClientY;
+
+        const deltaPctX = (deltaPxX / Math.max(rect.width, 1)) * 100;
+        const deltaPctY = -(deltaPxY / Math.max(rect.height, 1)) * 100;
+
+        const nextX = Math.max(-45, Math.min(45, dragInfo.startX + deltaPctX));
+        const nextBottom = Math.max(-25, Math.min(55, dragInfo.startBottom + deltaPctY));
+
+        furnitureState[targetKey] = { x: nextX, bottom: nextBottom };
+        applyFurniturePosition(el, furnitureState[targetKey]);
+    });
+
+    const stopDrag = (e) => {
+        if (!dragInfo.active || dragInfo.targetKey !== targetKey) return;
+        dragInfo.active = false;
+        el.classList.remove('dragging');
+        if (e && el.hasPointerCapture && el.hasPointerCapture(e.pointerId)) {
+            el.releasePointerCapture(e.pointerId);
+        }
+    };
+
+    el.addEventListener('pointerup', stopDrag);
+    el.addEventListener('pointercancel', stopDrag);
 }
 
 function actualizarVisibilidadLucesLaterales() {
@@ -189,26 +226,15 @@ function changeFurniture(furnitureFile, btn) {
     const defaults = getDefaultForFile(furnitureFile);
     furnitureState[targetKey] = {
         bottom: targetKey === 'secondary' ? Math.min(defaults.bottom + 8, 30) : defaults.bottom,
-        scale: defaults.scale
+        x: targetKey === 'secondary' ? 14 : defaults.x
     };
 
     targetEl.src = furnitureFile;
     targetEl.classList.remove('hidden');
-    applyFurnitureVisuals(targetEl, furnitureState[targetKey]);
+    applyFurniturePosition(targetEl, furnitureState[targetKey]);
 
-    if (targetKey === 'secondary') {
-        activeFurnitureTarget = 'secondary';
-        document.querySelectorAll('.target-btn').forEach(b => b.classList.remove('active'));
-        const secBtn = document.getElementById('targetSecondaryBtn');
-        if (secBtn) secBtn.classList.add('active');
-    } else {
-        activeFurnitureTarget = 'primary';
-        document.querySelectorAll('.target-btn').forEach(b => b.classList.remove('active'));
-        const priBtn = document.getElementById('targetPrimaryBtn');
-        if (priBtn) priBtn.classList.add('active');
-    }
-
-    syncSlidersToActiveTarget();
+    activeFurnitureTarget = targetKey;
+    syncTargetButtonsUI();
 
     if (furnitureFile.includes('centro')) {
         changeTexture('none', null);
@@ -450,7 +476,8 @@ function registrarAccionEnSheet(categoria, detalle) {
 
 document.addEventListener("DOMContentLoaded", () => {
     actualizarVisibilidadLucesLaterales();
-    syncSlidersToActiveTarget();
+    enableFurnitureDrag(document.getElementById('floatingFurniture'), 'primary');
+    enableFurnitureDrag(document.getElementById('floatingFurnitureSecondary'), 'secondary');
 
     document.querySelectorAll(".tex-btn").forEach(boton => {
         boton.addEventListener("click", (e) => {
