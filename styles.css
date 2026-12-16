@@ -509,8 +509,8 @@ body {
 }
 
 .floating-furniture.mueble-bardolino {
-    --furn-width: 78%;
-    --furn-max-width: 1080px;
+    --furn-width: 86%;
+    --furn-max-width: 1180px;
     --furn-base-bottom: -9%;
     --furn-scale-x: 1.08;
 }
@@ -530,10 +530,10 @@ body {
 }
 
 .floating-furniture.mueble-aereo-b {
-    --furn-width: 34%;
+    --furn-width: 72%;
     --furn-max-width: 1200px;
     --furn-base-bottom: 4%;
-    --furn-scale-x: 1.02;
+    --furn-scale-x: 1.05;
 }
 
 .floating-furniture.mueble-base {
