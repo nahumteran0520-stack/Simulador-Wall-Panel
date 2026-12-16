@@ -545,22 +545,34 @@ body {
     display: none;
 }
 
-/* --- TELEVISOR PNG TRANSPARENTE JUSTO ENCIMA DEL MUEBLE --- */
+/* --- TELEVISOR PNG TRANSPARENTE JUSTO ENCIMA DEL MUEBLE (ARRASTRE FLUIDO) --- */
 .floating-tv {
+    --tv-bottom: 28%;
+    --tv-x: 0%;
+    --tv-drag-x: 0px;
+    --tv-drag-y: 0px;
+
     position: absolute;
-    bottom: 28%;
+    bottom: var(--tv-bottom);
     left: 50%;
-    transform: translateX(-50%);
+    transform: translate3d(calc(-50% + var(--tv-x) + var(--tv-drag-x)), var(--tv-drag-y), 0);
     width: 31%;
     max-width: 480px;
     height: auto;
     z-index: 8;
-    pointer-events: none;
-    transition: all 0.3s ease;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    will-change: transform;
 
     filter:
         drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.38))
         drop-shadow(0px 14px 20px rgba(0, 0, 0, 0.22));
+}
+
+.floating-tv.dragging {
+    cursor: grabbing;
+    will-change: transform;
 }
 
 .floating-tv.hidden {
