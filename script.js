@@ -6,20 +6,12 @@ let currentWallWidthMode = 'full';
 let combineFurnitureMode = false;
 let activeFurnitureTarget = 'primary';
 
-const furnitureBaseDefaults = {
-    'mueble-blanco': { bottom: -12, x: 0 },
-    'mueble-bardolino': { bottom: -9, x: 0 },
-    'centro-aereo-tv': { bottom: 6, x: 0 },
-    'modulo-aereo': { bottom: 4, x: 0 }
-};
-
 const furnitureState = {
-    primary: { bottom: -12, x: 0 },
-    secondary: { bottom: 6, x: 0 }
+    primary: { xPx: 0, yPx: 0 },
+    secondary: { xPx: 120, yPx: -30 }
 };
 
-const tvBaseDefault = { bottom: 28, x: 0 };
-const tvState = { bottom: 28, x: 0 };
+const tvState = { xPx: 0, yPx: 0 };
 
 let dragInfo = {
     active: false,
@@ -27,8 +19,8 @@ let dragInfo = {
     el: null,
     startClientX: 0,
     startClientY: 0,
-    deltaPxX: 0,
-    deltaPxY: 0,
+    currentX: 0,
+    currentY: 0,
     rafId: null
 };
 
@@ -37,8 +29,8 @@ let tvDragInfo = {
     el: null,
     startClientX: 0,
     startClientY: 0,
-    deltaPxX: 0,
-    deltaPxY: 0,
+    currentX: 0,
+    currentY: 0,
     rafId: null
 };
 
@@ -50,25 +42,16 @@ function getFurnitureClassByFile(furnitureFile) {
     return 'mueble-blanco';
 }
 
-function getDefaultForFile(furnitureFile) {
-    const cls = getFurnitureClassByFile(furnitureFile);
-    return furnitureBaseDefaults[cls] || { bottom: -12, x: 0 };
-}
-
 function applyFurniturePosition(el, state) {
     if (!el || !state) return;
-    el.style.setProperty('--furn-bottom', `${state.bottom.toFixed(1)}%`);
-    el.style.setProperty('--furn-x', `${state.x.toFixed(1)}%`);
-    el.style.setProperty('--furn-drag-x', '0px');
-    el.style.setProperty('--furn-drag-y', '0px');
+    el.style.setProperty('--furn-x-px', `${Math.round(state.xPx)}px`);
+    el.style.setProperty('--furn-y-px', `${Math.round(state.yPx)}px`);
 }
 
 function applyTvPosition(el, state) {
     if (!el || !state) return;
-    el.style.setProperty('--tv-bottom', `${state.bottom.toFixed(1)}%`);
-    el.style.setProperty('--tv-x', `${state.x.toFixed(1)}%`);
-    el.style.setProperty('--tv-drag-x', '0px');
-    el.style.setProperty('--tv-drag-y', '0px');
+    el.style.setProperty('--tv-x-px', `${Math.round(state.xPx)}px`);
+    el.style.setProperty('--tv-y-px', `${Math.round(state.yPx)}px`);
 }
 
 function syncTargetButtonsUI() {
@@ -118,16 +101,16 @@ function resetFurnitureCustomization() {
         ? document.getElementById('floatingFurnitureSecondary')
         : document.getElementById('floatingFurniture');
 
-    const file = targetEl ? targetEl.getAttribute('src') : '';
-    const defaults = getDefaultForFile(file);
+    furnitureState[activeFurnitureTarget] = activeFurnitureTarget === 'secondary'
+        ? { xPx: 120, yPx: -30 }
+        : { xPx: 0, yPx: 0 };
 
-    furnitureState[activeFurnitureTarget] = { bottom: defaults.bottom, x: defaults.x };
     applyFurniturePosition(targetEl, furnitureState[activeFurnitureTarget]);
 
     const tvEl = document.getElementById('floatingTv');
     if (tvEl && !tvEl.classList.contains('hidden')) {
-        tvState.bottom = tvBaseDefault.bottom;
-        tvState.x = tvBaseDefault.x;
+        tvState.xPx = 0;
+        tvState.yPx = 0;
         applyTvPosition(tvEl, tvState);
     }
 }
@@ -135,8 +118,8 @@ function resetFurnitureCustomization() {
 function renderDragFrame() {
     dragInfo.rafId = null;
     if (!dragInfo.active || !dragInfo.el) return;
-    dragInfo.el.style.setProperty('--furn-drag-x', `${dragInfo.deltaPxX.toFixed(0)}px`);
-    dragInfo.el.style.setProperty('--furn-drag-y', `${dragInfo.deltaPxY.toFixed(0)}px`);
+    dragInfo.el.style.setProperty('--furn-x-px', `${Math.round(dragInfo.currentX)}px`);
+    dragInfo.el.style.setProperty('--furn-y-px', `${Math.round(dragInfo.currentY)}px`);
 }
 
 function enableFurnitureDrag(el, targetKey) {
@@ -154,14 +137,15 @@ function enableFurnitureDrag(el, targetKey) {
             dragInfo.rafId = null;
         }
 
+        const base = furnitureState[targetKey];
         dragInfo = {
             active: true,
             targetKey,
             el,
             startClientX: e.clientX,
             startClientY: e.clientY,
-            deltaPxX: 0,
-            deltaPxY: 0,
+            currentX: base.xPx,
+            currentY: base.yPx,
             rafId: null
         };
 
@@ -171,8 +155,9 @@ function enableFurnitureDrag(el, targetKey) {
 
     el.addEventListener('pointermove', (e) => {
         if (!dragInfo.active || dragInfo.targetKey !== targetKey) return;
-        dragInfo.deltaPxX = e.clientX - dragInfo.startClientX;
-        dragInfo.deltaPxY = e.clientY - dragInfo.startClientY;
+        const base = furnitureState[targetKey];
+        dragInfo.currentX = base.xPx + (e.clientX - dragInfo.startClientX);
+        dragInfo.currentY = base.yPx + (e.clientY - dragInfo.startClientY);
 
         if (!dragInfo.rafId) {
             dragInfo.rafId = requestAnimationFrame(renderDragFrame);
@@ -187,17 +172,10 @@ function enableFurnitureDrag(el, targetKey) {
             dragInfo.rafId = null;
         }
 
-        const scene = document.getElementById('roomScene');
-        const rect = scene ? scene.getBoundingClientRect() : { width: window.innerWidth, height: window.innerHeight };
-
-        const deltaPctX = (dragInfo.deltaPxX / Math.max(rect.width, 1)) * 100;
-        const deltaPctY = -(dragInfo.deltaPxY / Math.max(rect.height, 1)) * 100;
-
-        const current = furnitureState[targetKey];
-        const nextX = Math.max(-45, Math.min(45, current.x + deltaPctX));
-        const nextBottom = Math.max(-25, Math.min(55, current.bottom + deltaPctY));
-
-        furnitureState[targetKey] = { x: nextX, bottom: nextBottom };
+        furnitureState[targetKey] = {
+            xPx: dragInfo.currentX,
+            yPx: dragInfo.currentY
+        };
         applyFurniturePosition(el, furnitureState[targetKey]);
 
         dragInfo.active = false;
@@ -214,8 +192,8 @@ function enableFurnitureDrag(el, targetKey) {
 function renderTvDragFrame() {
     tvDragInfo.rafId = null;
     if (!tvDragInfo.active || !tvDragInfo.el) return;
-    tvDragInfo.el.style.setProperty('--tv-drag-x', `${tvDragInfo.deltaPxX.toFixed(0)}px`);
-    tvDragInfo.el.style.setProperty('--tv-drag-y', `${tvDragInfo.deltaPxY.toFixed(0)}px`);
+    tvDragInfo.el.style.setProperty('--tv-x-px', `${Math.round(tvDragInfo.currentX)}px`);
+    tvDragInfo.el.style.setProperty('--tv-y-px', `${Math.round(tvDragInfo.currentY)}px`);
 }
 
 function enableTvDrag(el) {
@@ -235,8 +213,8 @@ function enableTvDrag(el) {
             el,
             startClientX: e.clientX,
             startClientY: e.clientY,
-            deltaPxX: 0,
-            deltaPxY: 0,
+            currentX: tvState.xPx,
+            currentY: tvState.yPx,
             rafId: null
         };
 
@@ -246,8 +224,8 @@ function enableTvDrag(el) {
 
     el.addEventListener('pointermove', (e) => {
         if (!tvDragInfo.active) return;
-        tvDragInfo.deltaPxX = e.clientX - tvDragInfo.startClientX;
-        tvDragInfo.deltaPxY = e.clientY - tvDragInfo.startClientY;
+        tvDragInfo.currentX = tvState.xPx + (e.clientX - tvDragInfo.startClientX);
+        tvDragInfo.currentY = tvState.yPx + (e.clientY - tvDragInfo.startClientY);
 
         if (!tvDragInfo.rafId) {
             tvDragInfo.rafId = requestAnimationFrame(renderTvDragFrame);
@@ -262,14 +240,8 @@ function enableTvDrag(el) {
             tvDragInfo.rafId = null;
         }
 
-        const scene = document.getElementById('roomScene');
-        const rect = scene ? scene.getBoundingClientRect() : { width: window.innerWidth, height: window.innerHeight };
-
-        const deltaPctX = (tvDragInfo.deltaPxX / Math.max(rect.width, 1)) * 100;
-        const deltaPctY = -(tvDragInfo.deltaPxY / Math.max(rect.height, 1)) * 100;
-
-        tvState.x = Math.max(-45, Math.min(45, tvState.x + deltaPctX));
-        tvState.bottom = Math.max(5, Math.min(75, tvState.bottom + deltaPctY));
+        tvState.xPx = tvDragInfo.currentX;
+        tvState.yPx = tvDragInfo.currentY;
         applyTvPosition(el, tvState);
 
         tvDragInfo.active = false;
@@ -351,11 +323,9 @@ function changeFurniture(furnitureFile, btn) {
     const modelClass = getFurnitureClassByFile(furnitureFile);
     targetEl.classList.add(modelClass);
 
-    const defaults = getDefaultForFile(furnitureFile);
-    furnitureState[targetKey] = {
-        bottom: targetKey === 'secondary' ? Math.min(defaults.bottom + 8, 30) : defaults.bottom,
-        x: targetKey === 'secondary' ? 14 : defaults.x
-    };
+    furnitureState[targetKey] = targetKey === 'secondary'
+        ? { xPx: 120, yPx: -30 }
+        : { xPx: 0, yPx: 0 };
 
     targetEl.src = furnitureFile;
     targetEl.classList.remove('hidden');
@@ -381,8 +351,8 @@ function toggleTv(tvFile, btn) {
         floatingTv.classList.add('hidden');
         floatingTv.src = '';
     } else {
-        tvState.bottom = tvBaseDefault.bottom;
-        tvState.x = tvBaseDefault.x;
+        tvState.xPx = 0;
+        tvState.yPx = 0;
         applyTvPosition(floatingTv, tvState);
         floatingTv.src = tvFile;
         floatingTv.classList.remove('hidden');
