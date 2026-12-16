@@ -435,10 +435,12 @@ body {
     z-index: 5; 
 }
 
-/* --- MUEBLE AÉREO BASE Y DIMENSIONES POR MODELO (ARRASTRABLE) --- */
+/* --- MUEBLE AÉREO BASE Y DIMENSIONES POR MODELO (ARRASTRE FLUIDO) --- */
 .floating-furniture {
     --furn-bottom: -12%;
     --furn-x: 0%;
+    --furn-drag-x: 0px;
+    --furn-drag-y: 0px;
     --furn-width: 56%;
     --furn-max-width: 820px;
     --furn-scale-x: 1.18;
@@ -446,7 +448,7 @@ body {
     position: absolute;
     bottom: var(--furn-bottom);
     left: 50%;
-    transform: translateX(calc(-50% + var(--furn-x))) scaleX(var(--furn-scale-x));
+    transform: translate3d(calc(-50% + var(--furn-x) + var(--furn-drag-x)), var(--furn-drag-y), 0) scaleX(var(--furn-scale-x));
     width: var(--furn-width);
     max-width: var(--furn-max-width);
     height: auto;
@@ -454,8 +456,8 @@ body {
     cursor: grab;
     user-select: none;
     touch-action: none;
+    will-change: transform;
     border-radius: 2px;
-    transition: filter 0.2s ease, box-shadow 0.2s ease;
 
     filter:
         drop-shadow(0px 3px 5px rgba(0, 0, 0, 0.34))
@@ -467,7 +469,7 @@ body {
 
 .floating-furniture.dragging {
     cursor: grabbing;
-    transition: none;
+    will-change: transform;
 }
 
 .floating-furniture.secondary-furniture {
