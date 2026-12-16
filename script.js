@@ -56,6 +56,7 @@ function changeFurniture(furnitureFile, btn) {
             floatingFurniture.classList.add('mueble-bardolino');
         } else if (furnitureFile.includes('centro')) {
             floatingFurniture.classList.add('centro-aereo-tv');
+            changeTexture('none', null);
         } else {
             floatingFurniture.classList.add('mueble-blanco');
         }
@@ -115,7 +116,16 @@ function setPaintColor(colorCode, btn) {
 
 function changeTexture(textureName, btn) {
     document.querySelectorAll('.tex-btn').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
+
+    if (!btn) {
+        const matchingBtn = Array.from(document.querySelectorAll('.tex-btn')).find(b => {
+            const attr = b.getAttribute('onclick') || '';
+            return attr.includes(`'${textureName}'`);
+        });
+        if (matchingBtn) matchingBtn.classList.add('active');
+    } else {
+        btn.classList.add('active');
+    }
     
     currentTexture = textureName;
     updatePanelBackground(); 
@@ -136,14 +146,20 @@ function setOrientation(orientation, btn) {
 
 function updatePanelBackground() {
     const panel = document.getElementById('centralPanel');
+    const ambientGlow = document.getElementById('wallAmbientGlow');
+    if (!panel) return;
     
     if (currentTexture === 'none') {
         panel.style.backgroundImage = 'none';
-        panel.style.backgroundColor = '#ffffff'; 
+        panel.style.backgroundColor = 'transparent';
+        panel.style.boxShadow = 'none';
+        panel.classList.remove('led-warm', 'led-cool');
+        if (ambientGlow) ambientGlow.classList.remove('glow-warm', 'glow-cool');
         return;
     }
     
-    panel.style.backgroundColor = '#ffffff'; 
+    panel.style.backgroundColor = '#ffffff';
+    panel.style.boxShadow = '';
 
     let filename = currentTexture;
     if (currentOrientation === 'horizontal') {
