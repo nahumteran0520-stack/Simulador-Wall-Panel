@@ -37,6 +37,7 @@ let tvDragInfo = {
 function getFurnitureClassByFile(furnitureFile) {
     if (!furnitureFile) return 'mueble-blanco';
     if (furnitureFile.includes('mueble-aereo-b')) return 'mueble-aereo-b';
+    if (furnitureFile.includes('mueble-base')) return 'mueble-base';
     if (furnitureFile.includes('bardolino')) return 'mueble-bardolino';
     if (furnitureFile.includes('centro')) return 'centro-aereo-tv';
     if (furnitureFile.includes('modulo')) return 'modulo-aereo';
@@ -320,7 +321,7 @@ function changeFurniture(furnitureFile, btn) {
     const targetEl = useSecondary && secondaryFurniture ? secondaryFurniture : primaryFurniture;
     const targetKey = targetEl === secondaryFurniture ? 'secondary' : 'primary';
 
-    targetEl.classList.remove('mueble-blanco', 'mueble-bardolino', 'centro-aereo-tv', 'modulo-aereo', 'mueble-aereo-b');
+    targetEl.classList.remove('mueble-blanco', 'mueble-bardolino', 'centro-aereo-tv', 'modulo-aereo', 'mueble-aereo-b', 'mueble-base');
     const modelClass = getFurnitureClassByFile(furnitureFile);
     targetEl.classList.add(modelClass);
 
