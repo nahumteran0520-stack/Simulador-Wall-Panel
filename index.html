@@ -102,7 +102,7 @@
                         <button class="catalog-btn furniture-btn" onclick="changeFurniture('modulo-aereo.png', this)">Modulo Aéreo</button>
                     </div>
 
-                    <!-- PERSONALIZACIÓN DE TAMAÑO, ALTURA Y COMBINACIÓN DE 2 MUEBLES -->
+                    <!-- COMBINACIÓN DE 2 MUEBLES Y RESTABLECER POSICIÓN -->
                     <div class="furniture-customizer">
                         <div class="furniture-combine-row">
                             <button type="button" id="combineFurnitureBtn" class="catalog-btn combine-btn" onclick="toggleCombineFurniture(this)">
@@ -114,7 +114,7 @@
                         </div>
 
                         <div id="furnitureTargetSelector" class="furniture-target-row hidden">
-                            <span class="customizer-label">Ajustar capa:</span>
+                            <span class="customizer-label">Mover / ajustar:</span>
                             <button type="button" id="targetPrimaryBtn" class="catalog-btn target-btn active" onclick="selectFurnitureTarget('primary', this)">
                                 Mueble 1
                             </button>
@@ -123,21 +123,7 @@
                             </button>
                         </div>
 
-                        <div class="slider-control">
-                            <div class="slider-header">
-                                <span>Altura (Posición)</span>
-                                <span id="furnitureBottomValue">0%</span>
-                            </div>
-                            <input type="range" id="furnitureBottomSlider" min="-20" max="45" step="1" value="0" oninput="updateFurnitureTransform()">
-                        </div>
-
-                        <div class="slider-control">
-                            <div class="slider-header">
-                                <span>Tamaño (Escala)</span>
-                                <span id="furnitureScaleValue">100%</span>
-                            </div>
-                            <input type="range" id="furnitureScaleSlider" min="60" max="140" step="1" value="100" oninput="updateFurnitureTransform()">
-                        </div>
+                        <p class="drag-hint">Arrastra el mueble en la escena hacia los lados, arriba o abajo.</p>
                     </div>
                 </div>
 
