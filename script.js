@@ -18,9 +18,22 @@ const furnitureState = {
     secondary: { bottom: 6, x: 0 }
 };
 
+const tvBaseDefault = { bottom: 28, x: 0 };
+const tvState = { bottom: 28, x: 0 };
+
 let dragInfo = {
     active: false,
     targetKey: null,
+    el: null,
+    startClientX: 0,
+    startClientY: 0,
+    deltaPxX: 0,
+    deltaPxY: 0,
+    rafId: null
+};
+
+let tvDragInfo = {
+    active: false,
     el: null,
     startClientX: 0,
     startClientY: 0,
@@ -48,6 +61,14 @@ function applyFurniturePosition(el, state) {
     el.style.setProperty('--furn-x', `${state.x.toFixed(1)}%`);
     el.style.setProperty('--furn-drag-x', '0px');
     el.style.setProperty('--furn-drag-y', '0px');
+}
+
+function applyTvPosition(el, state) {
+    if (!el || !state) return;
+    el.style.setProperty('--tv-bottom', `${state.bottom.toFixed(1)}%`);
+    el.style.setProperty('--tv-x', `${state.x.toFixed(1)}%`);
+    el.style.setProperty('--tv-drag-x', '0px');
+    el.style.setProperty('--tv-drag-y', '0px');
 }
 
 function syncTargetButtonsUI() {
@@ -102,6 +123,13 @@ function resetFurnitureCustomization() {
 
     furnitureState[activeFurnitureTarget] = { bottom: defaults.bottom, x: defaults.x };
     applyFurniturePosition(targetEl, furnitureState[activeFurnitureTarget]);
+
+    const tvEl = document.getElementById('floatingTv');
+    if (tvEl && !tvEl.classList.contains('hidden')) {
+        tvState.bottom = tvBaseDefault.bottom;
+        tvState.x = tvBaseDefault.x;
+        applyTvPosition(tvEl, tvState);
+    }
 }
 
 function renderDragFrame() {
@@ -181,6 +209,78 @@ function enableFurnitureDrag(el, targetKey) {
 
     el.addEventListener('pointerup', stopDrag);
     el.addEventListener('pointercancel', stopDrag);
+}
+
+function renderTvDragFrame() {
+    tvDragInfo.rafId = null;
+    if (!tvDragInfo.active || !tvDragInfo.el) return;
+    tvDragInfo.el.style.setProperty('--tv-drag-x', `${tvDragInfo.deltaPxX.toFixed(0)}px`);
+    tvDragInfo.el.style.setProperty('--tv-drag-y', `${tvDragInfo.deltaPxY.toFixed(0)}px`);
+}
+
+function enableTvDrag(el) {
+    if (!el) return;
+
+    el.addEventListener('pointerdown', (e) => {
+        if (el.classList.contains('hidden')) return;
+        e.preventDefault();
+
+        if (tvDragInfo.rafId) {
+            cancelAnimationFrame(tvDragInfo.rafId);
+            tvDragInfo.rafId = null;
+        }
+
+        tvDragInfo = {
+            active: true,
+            el,
+            startClientX: e.clientX,
+            startClientY: e.clientY,
+            deltaPxX: 0,
+            deltaPxY: 0,
+            rafId: null
+        };
+
+        el.classList.add('dragging');
+        el.setPointerCapture(e.pointerId);
+    });
+
+    el.addEventListener('pointermove', (e) => {
+        if (!tvDragInfo.active) return;
+        tvDragInfo.deltaPxX = e.clientX - tvDragInfo.startClientX;
+        tvDragInfo.deltaPxY = e.clientY - tvDragInfo.startClientY;
+
+        if (!tvDragInfo.rafId) {
+            tvDragInfo.rafId = requestAnimationFrame(renderTvDragFrame);
+        }
+    });
+
+    const stopTvDrag = (e) => {
+        if (!tvDragInfo.active) return;
+
+        if (tvDragInfo.rafId) {
+            cancelAnimationFrame(tvDragInfo.rafId);
+            tvDragInfo.rafId = null;
+        }
+
+        const scene = document.getElementById('roomScene');
+        const rect = scene ? scene.getBoundingClientRect() : { width: window.innerWidth, height: window.innerHeight };
+
+        const deltaPctX = (tvDragInfo.deltaPxX / Math.max(rect.width, 1)) * 100;
+        const deltaPctY = -(tvDragInfo.deltaPxY / Math.max(rect.height, 1)) * 100;
+
+        tvState.x = Math.max(-45, Math.min(45, tvState.x + deltaPctX));
+        tvState.bottom = Math.max(5, Math.min(75, tvState.bottom + deltaPctY));
+        applyTvPosition(el, tvState);
+
+        tvDragInfo.active = false;
+        el.classList.remove('dragging');
+        if (e && el.hasPointerCapture && el.hasPointerCapture(e.pointerId)) {
+            el.releasePointerCapture(e.pointerId);
+        }
+    };
+
+    el.addEventListener('pointerup', stopTvDrag);
+    el.addEventListener('pointercancel', stopTvDrag);
 }
 
 function actualizarVisibilidadLucesLaterales() {
@@ -281,6 +381,9 @@ function toggleTv(tvFile, btn) {
         floatingTv.classList.add('hidden');
         floatingTv.src = '';
     } else {
+        tvState.bottom = tvBaseDefault.bottom;
+        tvState.x = tvBaseDefault.x;
+        applyTvPosition(floatingTv, tvState);
         floatingTv.src = tvFile;
         floatingTv.classList.remove('hidden');
     }
@@ -506,6 +609,7 @@ document.addEventListener("DOMContentLoaded", () => {
     actualizarVisibilidadLucesLaterales();
     enableFurnitureDrag(document.getElementById('floatingFurniture'), 'primary');
     enableFurnitureDrag(document.getElementById('floatingFurnitureSecondary'), 'secondary');
+    enableTvDrag(document.getElementById('floatingTv'));
 
     document.querySelectorAll(".tex-btn").forEach(boton => {
         boton.addEventListener("click", (e) => {
