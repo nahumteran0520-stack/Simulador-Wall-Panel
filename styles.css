@@ -325,6 +325,7 @@ body {
 
 #simulator-viewport {
     flex: 1;
+    min-width: 0;
     position: relative;
     background: #ffffff;
     display: flex;
@@ -333,6 +334,32 @@ body {
     overflow: hidden;
     height: 100vh;
     width: 100%;
+}
+
+/* --- CONTROLES SUPERIORES Y AVISO MÓVIL EN ESCRITORIO --- */
+#rotate-device-warning,
+#mobile-toggle-btn {
+    display: none;
+}
+
+#sim-back-btn {
+    position: fixed;
+    top: 14px;
+    left: 346px;
+    z-index: 20;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    background-color: #0072CE;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+#sim-back-btn:hover {
+    background-color: #005bb5;
 }
 
 /* --- ESCENA (PC) --- */
@@ -559,4 +586,59 @@ body {
     background: linear-gradient(to right, rgba(255,255,255,0.4), rgba(255,255,255,1) 50%, rgba(255,255,255,0.4)) !important;
     box-shadow: 0 0 4px 2px rgba(255, 255, 255, 1), 0 0 15px 5px rgba(220, 240, 255, 0.9), 0 0 30px 10px rgba(180, 220, 255, 0.8) !important;
     opacity: 1 !important;
+}
+
+@media (max-width: 900px) {
+    #sim-back-btn {
+        top: 10px;
+        left: 10px;
+    }
+
+    #mobile-toggle-btn {
+        display: inline-block;
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        z-index: 20;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 6px;
+        background-color: #0072CE;
+        color: #ffffff;
+        border: 2px solid #ffffff;
+        cursor: pointer;
+    }
+
+    #close-catalog-btn {
+        display: inline-block;
+    }
+
+    #catalog-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        z-index: 30;
+    }
+
+    #catalog-sidebar.mobile-open {
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+    #rotate-device-warning {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(255, 255, 255, 0.96);
+        z-index: 50;
+        padding: 24px;
+    }
 }
