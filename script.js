@@ -43,7 +43,7 @@ function changeFurniture(furnitureFile, btn) {
     const floatingFurniture = document.getElementById('floatingFurniture');
     if (!floatingFurniture) return;
 
-    floatingFurniture.classList.remove('mueble-blanco', 'mueble-bardolino');
+    floatingFurniture.classList.remove('mueble-blanco', 'mueble-bardolino', 'centro-aereo-tv');
 
     if (furnitureFile === 'none') {
         floatingFurniture.classList.add('hidden');
@@ -54,6 +54,8 @@ function changeFurniture(furnitureFile, btn) {
 
         if (furnitureFile.includes('bardolino')) {
             floatingFurniture.classList.add('mueble-bardolino');
+        } else if (furnitureFile.includes('centro')) {
+            floatingFurniture.classList.add('centro-aereo-tv');
         } else {
             floatingFurniture.classList.add('mueble-blanco');
         }
@@ -331,4 +333,5 @@ document.addEventListener("DOMContentLoaded", () => {
             registrarAccionEnSheet("Selección en Simulador", `Luz Lateral WPC: ${e.target.innerText.trim()}`);
         });
     });
+});
 });
