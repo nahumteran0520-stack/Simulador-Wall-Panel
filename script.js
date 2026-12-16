@@ -262,14 +262,20 @@ function actualizarVisibilidadLucesLaterales() {
     const leftShort = document.getElementById('leftShort');
     const rightLong = document.getElementById('rightLong');
     const rightShort = document.getElementById('rightShort');
+    const roomScene = document.getElementById('roomScene');
+
+    const esParcial = currentWallWidthMode === 'partial';
+    if (roomScene) {
+        roomScene.classList.toggle('partial-led-edges', esParcial);
+    }
 
     const mostrarIzquierda = currentWallType !== 'none' && currentWallWidthMode !== 'right-only';
     const mostrarDerecha = currentWallType !== 'none' && currentWallWidthMode !== 'left-only';
 
     if (leftLong) leftLong.style.display = mostrarIzquierda ? 'block' : 'none';
-    if (leftShort) leftShort.style.display = mostrarIzquierda ? 'block' : 'none';
+    if (leftShort) leftShort.style.display = (mostrarIzquierda && !esParcial) ? 'block' : 'none';
     if (rightLong) rightLong.style.display = mostrarDerecha ? 'block' : 'none';
-    if (rightShort) rightShort.style.display = mostrarDerecha ? 'block' : 'none';
+    if (rightShort) rightShort.style.display = (mostrarDerecha && !esParcial) ? 'block' : 'none';
 }
 
 function changeBackgroundWall(wallType, btn) {
