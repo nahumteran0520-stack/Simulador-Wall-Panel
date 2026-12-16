@@ -101,6 +101,44 @@
                         <button class="catalog-btn furniture-btn" onclick="changeFurniture('centro-aereo-tv.png', this)">Centro Aéreo Tv</button>
                         <button class="catalog-btn furniture-btn" onclick="changeFurniture('modulo-aereo.png', this)">Modulo Aéreo</button>
                     </div>
+
+                    <!-- PERSONALIZACIÓN DE TAMAÑO, ALTURA Y COMBINACIÓN DE 2 MUEBLES -->
+                    <div class="furniture-customizer">
+                        <div class="furniture-combine-row">
+                            <button type="button" id="combineFurnitureBtn" class="catalog-btn combine-btn" onclick="toggleCombineFurniture(this)">
+                                Combinar 2º Mueble: OFF
+                            </button>
+                            <button type="button" id="resetFurnitureBtn" class="catalog-btn reset-btn" onclick="resetFurnitureCustomization()">
+                                Restablecer
+                            </button>
+                        </div>
+
+                        <div id="furnitureTargetSelector" class="furniture-target-row hidden">
+                            <span class="customizer-label">Ajustar capa:</span>
+                            <button type="button" id="targetPrimaryBtn" class="catalog-btn target-btn active" onclick="selectFurnitureTarget('primary', this)">
+                                Mueble 1
+                            </button>
+                            <button type="button" id="targetSecondaryBtn" class="catalog-btn target-btn" onclick="selectFurnitureTarget('secondary', this)">
+                                Mueble 2
+                            </button>
+                        </div>
+
+                        <div class="slider-control">
+                            <div class="slider-header">
+                                <span>Altura (Posición)</span>
+                                <span id="furnitureBottomValue">0%</span>
+                            </div>
+                            <input type="range" id="furnitureBottomSlider" min="-20" max="45" step="1" value="0" oninput="updateFurnitureTransform()">
+                        </div>
+
+                        <div class="slider-control">
+                            <div class="slider-header">
+                                <span>Tamaño (Escala)</span>
+                                <span id="furnitureScaleValue">100%</span>
+                            </div>
+                            <input type="range" id="furnitureScaleSlider" min="60" max="140" step="1" value="100" oninput="updateFurnitureTransform()">
+                        </div>
+                    </div>
                 </div>
 
                 <!-- CATEGORÍA: TELEVISOR (PNG TRANSPARENTE) -->
@@ -183,8 +221,11 @@
                 <!-- Capa base con el hueco central -->
                 <div class="foreground-overlay" id="foregroundOverlay"></div>
 
-                <!-- Capa del Mueble Aéreo Blanco PNG transparente -->
-                <img id="floatingFurniture" class="floating-furniture hidden" src="" alt="Mueble Aéreo Blanco">
+                <!-- Capa principal del Mueble Aéreo PNG transparente -->
+                <img id="floatingFurniture" class="floating-furniture hidden" src="" alt="Mueble Aéreo Principal">
+
+                <!-- Capa secundaria para combinar un segundo mueble a la vez -->
+                <img id="floatingFurnitureSecondary" class="floating-furniture secondary-furniture hidden" src="" alt="Mueble Aéreo Secundario">
 
                 <!-- Capa del Televisor PNG transparente -->
                 <img id="floatingTv" class="floating-tv hidden" src="" alt="Televisor">
