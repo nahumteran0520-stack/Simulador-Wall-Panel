@@ -1,4 +1,4 @@
-- { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -417,21 +417,21 @@ body {
 .wall-width-left-only { left: 8.5%; width: 40%; }
 .wall-width-right-only { left: auto; right: 8.5%; width: 40%; }
 
-/* --- LUCES LATERALES DESDE EL PISO (RESPLANDOR REAL SIN TUBO) --- */
 .wall-led-light {
     position: absolute;
-    width: 22px;
+    width: 6px; 
     background-color: transparent;
-    z-index: 6;
+    z-index: 6; 
     pointer-events: none;
-    transition: opacity 0.35s ease;
-    opacity: 0;
+    transition: all 0.3s ease;
+    opacity: 0; 
+    border-radius: 3px;
 }
 
-.wall-led-light.left-long { left: 14.5%; top: 18%; height: 74%; }
-.wall-led-light.left-short { left: 20.5%; top: 28%; height: 64%; }
-.wall-led-light.right-long { right: 14.5%; top: 18%; height: 74%; }
-.wall-led-light.right-short { right: 20.5%; top: 28%; height: 64%; }
+.wall-led-light.left-long { left: 15%; top: 21%; height: 63%; }
+.wall-led-light.left-short { left: 21%; top: 31%; height: 53%; }
+.wall-led-light.right-long { right: 15%; top: 21%; height: 63%; }
+.wall-led-light.right-short { right: 21%; top: 31%; height: 53%; }
 
 .central-panel {
     position: absolute;
@@ -510,21 +510,21 @@ body {
 
 .floating-furniture.mueble-bardolino {
     --furn-width: 60%;
-    --furn-max-width: 680px;
+    --furn-max-width: 700px;
     --furn-base-bottom: -9%;
     --furn-scale-x: 1.08;
 }
 
 .floating-furniture.centro-aereo-tv {
     --furn-width: 44%;
-    --furn-max-width: 1180px;
+    --furn-max-width: 980px;
     --furn-base-bottom: 6%;
     --furn-scale-x: 1.02;
 }
 
 .floating-furniture.modulo-aereo {
     --furn-width: 48%;
-    --furn-max-width: 940px;
+    --furn-max-width: 900px;
     --furn-base-bottom: 4%;
     --furn-scale-x: 1.05;
 }
@@ -575,68 +575,24 @@ body {
     display: none;
 }
 
-/* --- LUCES SUAVES Y REALISTAS --- */
+/* --- LUCES LED CON INTENSIDAD ORIGINAL --- */
 .central-panel.led-warm {
-    box-shadow:
-        0 0 16px 4px rgba(255, 215, 120, 0.75),
-        0 0 42px 16px rgba(255, 185, 70, 0.42),
-        0 15px 35px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 8px 4px rgba(255, 255, 220, 0.95), 0 0 30px 10px rgba(255, 225, 120, 0.65), 0 15px 35px rgba(0, 0, 0, 0.4);
 }
 
 .central-panel.led-cool {
-    box-shadow:
-        0 0 16px 4px rgba(205, 235, 255, 0.75),
-        0 0 42px 16px rgba(145, 205, 255, 0.42),
-        0 15px 35px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 8px 4px rgba(255, 255, 255, 0.95), 0 0 30px 10px rgba(220, 240, 255, 0.8), 0 15px 35px rgba(0, 0, 0, 0.4);
 }
 
 .wall-led-light.side-led-warm {
-    background:
-        linear-gradient(
-            to right,
-            rgba(255, 200, 90, 0) 0%,
-            rgba(255, 222, 145, 0.75) 45%,
-            rgba(255, 245, 210, 0.95) 50%,
-            rgba(255, 222, 145, 0.75) 55%,
-            rgba(255, 200, 90, 0) 100%
-        ),
-        linear-gradient(
-            to bottom,
-            rgba(255, 210, 110, 0) 0%,
-            rgba(255, 210, 110, 0.9) 12%,
-            rgba(255, 210, 110, 0.95) 88%,
-            rgba(255, 235, 175, 0.5) 100%
-        ) !important;
-    filter:
-        blur(2px)
-        drop-shadow(0 0 12px rgba(255, 195, 80, 0.85))
-        drop-shadow(0 0 28px rgba(255, 175, 50, 0.55))
-        drop-shadow(0 12px 24px rgba(255, 185, 60, 0.45)) !important;
+    background: linear-gradient(to right, rgba(255,255,255,0.4), rgba(255,255,255,1) 50%, rgba(255,255,255,0.4)) !important;
+    box-shadow: 0 0 4px 2px rgba(255, 255, 255, 1), 0 0 15px 5px rgba(255, 240, 180, 0.9), 0 0 30px 10px rgba(255, 215, 100, 0.7) !important;
     opacity: 1 !important;
 }
 
 .wall-led-light.side-led-cool {
-    background:
-        linear-gradient(
-            to right,
-            rgba(160, 215, 255, 0) 0%,
-            rgba(205, 235, 255, 0.75) 45%,
-            rgba(240, 250, 255, 0.95) 50%,
-            rgba(205, 235, 255, 0.75) 55%,
-            rgba(160, 215, 255, 0) 100%
-        ),
-        linear-gradient(
-            to bottom,
-            rgba(175, 220, 255, 0) 0%,
-            rgba(175, 220, 255, 0.9) 12%,
-            rgba(175, 220, 255, 0.95) 88%,
-            rgba(210, 238, 255, 0.5) 100%
-        ) !important;
-    filter:
-        blur(2px)
-        drop-shadow(0 0 12px rgba(150, 210, 255, 0.85))
-        drop-shadow(0 0 28px rgba(120, 195, 255, 0.55))
-        drop-shadow(0 12px 24px rgba(145, 208, 255, 0.45)) !important;
+    background: linear-gradient(to right, rgba(255,255,255,0.4), rgba(255,255,255,1) 50%, rgba(255,255,255,0.4)) !important;
+    box-shadow: 0 0 4px 2px rgba(255, 255, 255, 1), 0 0 15px 5px rgba(220, 240, 255, 0.9), 0 0 30px 10px rgba(180, 220, 255, 0.8) !important;
     opacity: 1 !important;
 }
 
