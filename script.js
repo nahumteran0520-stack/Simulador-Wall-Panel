@@ -1,27 +1,49 @@
 let currentTexture = 'blanco'; 
-let currentOrientation = 'vertical'; 
+let currentOrientation = 'vertical';
+let currentWallType = 'blanco';
+let currentWallWidthMode = 'full';
+
+function actualizarVisibilidadLucesLaterales() {
+    const leftLong = document.getElementById('leftLong');
+    const leftShort = document.getElementById('leftShort');
+    const rightLong = document.getElementById('rightLong');
+    const rightShort = document.getElementById('rightShort');
+
+    const mostrarIzquierda = currentWallType !== 'none' && currentWallWidthMode !== 'right-only';
+    const mostrarDerecha = currentWallType !== 'none' && currentWallWidthMode !== 'left-only';
+
+    if (leftLong) leftLong.style.display = mostrarIzquierda ? 'block' : 'none';
+    if (leftShort) leftShort.style.display = mostrarIzquierda ? 'block' : 'none';
+    if (rightLong) rightLong.style.display = mostrarDerecha ? 'block' : 'none';
+    if (rightShort) rightShort.style.display = mostrarDerecha ? 'block' : 'none';
+}
 
 function changeBackgroundWall(wallType, btn) {
     document.querySelectorAll('.wpc-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    
+    if (btn) btn.classList.add('active');
+
+    currentWallType = wallType;
     const backgroundWall = document.getElementById('fullBackgroundWall');
-    
+
     if (wallType === 'none') {
         backgroundWall.style.backgroundImage = 'none';
         backgroundWall.style.backgroundColor = '#ffffff'; 
     } else {
         backgroundWall.style.backgroundImage = `url('${wallType}.jpg')`;
     }
+
+    actualizarVisibilidadLucesLaterales();
 }
 
-// Función para cambiar el Mueble de TV (PNG transparente)
+// Función para cambiar el Mueble de TV (PNG transparente) con dimensiones por modelo
 function changeFurniture(furnitureFile, btn) {
     document.querySelectorAll('.furniture-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
 
     const floatingFurniture = document.getElementById('floatingFurniture');
     if (!floatingFurniture) return;
+
+    floatingFurniture.classList.remove('mueble-blanco', 'mueble-bardolino');
 
     if (furnitureFile === 'none') {
         floatingFurniture.classList.add('hidden');
@@ -29,13 +51,19 @@ function changeFurniture(furnitureFile, btn) {
     } else {
         floatingFurniture.src = furnitureFile;
         floatingFurniture.classList.remove('hidden');
+
+        if (furnitureFile.includes('bardolino')) {
+            floatingFurniture.classList.add('mueble-bardolino');
+        } else {
+            floatingFurniture.classList.add('mueble-blanco');
+        }
     }
 }
 
 // Función para mostrar u ocultar el Televisor (Tv.png transparente)
 function toggleTv(tvFile, btn) {
     document.querySelectorAll('.tv-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
 
     const floatingTv = document.getElementById('floatingTv');
     if (!floatingTv) return;
@@ -52,50 +80,30 @@ function toggleTv(tvFile, btn) {
 // Función para alternar el Ancho del Wall Panel
 function setWallWidth(mode, btn) {
     document.querySelectorAll('.width-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
 
+    currentWallWidthMode = mode;
     const backgroundWall = document.getElementById('fullBackgroundWall');
-    
-    // Elementos de luces
-    const leftLong = document.getElementById('leftLong');
-    const leftShort = document.getElementById('leftShort');
-    const rightLong = document.getElementById('rightLong');
-    const rightShort = document.getElementById('rightShort');
-    
-    // Removemos todas las clases de ancho primero
+
     backgroundWall.classList.remove('wall-width-full', 'wall-width-partial', 'wall-width-left-only', 'wall-width-right-only');
-    
+
     if (mode === 'full') {
         backgroundWall.classList.add('wall-width-full');
-        if(leftLong) leftLong.style.display = 'block';
-        if(leftShort) leftShort.style.display = 'block';
-        if(rightLong) rightLong.style.display = 'block';
-        if(rightShort) rightShort.style.display = 'block';
     } else if (mode === 'partial') {
         backgroundWall.classList.add('wall-width-partial');
-        if(leftLong) leftLong.style.display = 'block';
-        if(leftShort) leftShort.style.display = 'block';
-        if(rightLong) rightLong.style.display = 'block';
-        if(rightShort) rightShort.style.display = 'block';
     } else if (mode === 'left-only') {
         backgroundWall.classList.add('wall-width-left-only');
-        if(leftLong) leftLong.style.display = 'block';
-        if(leftShort) leftShort.style.display = 'block';
-        if(rightLong) rightLong.style.display = 'none';
-        if(rightShort) rightShort.style.display = 'none';
     } else if (mode === 'right-only') {
         backgroundWall.classList.add('wall-width-right-only');
-        if(leftLong) leftLong.style.display = 'none';
-        if(leftShort) leftShort.style.display = 'none';
-        if(rightLong) rightLong.style.display = 'block';
-        if(rightShort) rightShort.style.display = 'block';
     }
+
+    actualizarVisibilidadLucesLaterales();
 }
 
 // Función para cambiar el color de pintura de la pared de fondo
 function setPaintColor(colorCode, btn) {
     document.querySelectorAll('.paint-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
 
     const roomScene = document.getElementById('roomScene');
     if (roomScene) {
@@ -105,7 +113,7 @@ function setPaintColor(colorCode, btn) {
 
 function changeTexture(textureName, btn) {
     document.querySelectorAll('.tex-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
     
     currentTexture = textureName;
     updatePanelBackground(); 
@@ -113,7 +121,7 @@ function changeTexture(textureName, btn) {
 
 function setOrientation(orientation, btn) {
     document.querySelectorAll('.orient-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
     
     currentOrientation = orientation;
     
@@ -145,7 +153,7 @@ function updatePanelBackground() {
 
 function togglePanelLed(ledType, btn) {
     document.querySelectorAll('.panel-led-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
     
     const panel = document.getElementById('centralPanel');
     const ambientGlow = document.getElementById('wallAmbientGlow');
@@ -167,7 +175,7 @@ function togglePanelLed(ledType, btn) {
 
 function toggleSideLed(ledType, btn) {
     document.querySelectorAll('.side-led-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
     
     const lights = [
         document.getElementById('leftLong'),
@@ -268,6 +276,8 @@ function registrarAccionEnSheet(categoria, detalle) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    actualizarVisibilidadLucesLaterales();
+
     document.querySelectorAll(".tex-btn").forEach(boton => {
         boton.addEventListener("click", (e) => {
             registrarAccionEnSheet("Selección en Simulador", `Panel Central: ${e.target.innerText.trim()}`);
