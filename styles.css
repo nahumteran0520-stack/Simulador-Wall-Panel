@@ -512,21 +512,21 @@ body {
 
 .floating-furniture.mueble-bardolino {
     --furn-width: 60%;
-    --furn-max-width: 780px;
+    --furn-max-width: 720px;
     --furn-bottom: -9%;
     --furn-scale-x: 1.08;
 }
 
 .floating-furniture.centro-aereo-tv {
     --furn-width: 44%;
-    --furn-max-width: 820px;
+    --furn-max-width: 880px;
     --furn-bottom: 6%;
     --furn-scale-x: 1.02;
 }
 
 .floating-furniture.modulo-aereo {
     --furn-width: 48%;
-    --furn-max-width: 680px;
+    --furn-max-width: 760px;
     --furn-bottom: 4%;
     --furn-scale-x: 1.05;
 }
