@@ -436,14 +436,14 @@ body {
 
 .room-scene.partial-led-edges .wall-led-light.left-long {
     left: 28%;
-    top: 8.5%;
-    height: 82%;
+    top: 11.5%;
+    height: 76.5%;
 }
 
 .room-scene.partial-led-edges .wall-led-light.right-long {
     right: 28%;
-    top: 8.5%;
-    height: 82%;
+    top: 11.5%;
+    height: 76.5%;
 }
 
 .room-scene.partial-led-edges .wall-led-light.left-short,
@@ -632,33 +632,33 @@ body {
 
 .room-scene.partial-led-edges .wall-led-light.left-long.side-led-warm {
     box-shadow:
-        -8px 0 18px 6px rgba(255, 232, 155, 0.9),
-        -24px 0 38px 14px rgba(255, 205, 85, 0.55),
-        -45px 0 60px 22px rgba(255, 190, 50, 0.22) !important;
+        -12px 0 22px 8px rgba(255, 232, 155, 0.96),
+        -32px 0 46px 18px rgba(255, 205, 85, 0.68),
+        -58px 0 72px 28px rgba(255, 190, 50, 0.32) !important;
     opacity: 1 !important;
 }
 
 .room-scene.partial-led-edges .wall-led-light.right-long.side-led-warm {
     box-shadow:
-        8px 0 18px 6px rgba(255, 232, 155, 0.9),
-        24px 0 38px 14px rgba(255, 205, 85, 0.55),
-        45px 0 60px 22px rgba(255, 190, 50, 0.22) !important;
+        12px 0 22px 8px rgba(255, 232, 155, 0.96),
+        32px 0 46px 18px rgba(255, 205, 85, 0.68),
+        58px 0 72px 28px rgba(255, 190, 50, 0.32) !important;
     opacity: 1 !important;
 }
 
 .room-scene.partial-led-edges .wall-led-light.left-long.side-led-cool {
     box-shadow:
-        -8px 0 18px 6px rgba(220, 240, 255, 0.92),
-        -24px 0 38px 14px rgba(170, 215, 255, 0.6),
-        -45px 0 60px 22px rgba(135, 195, 255, 0.25) !important;
+        -12px 0 22px 8px rgba(220, 240, 255, 0.96),
+        -32px 0 46px 18px rgba(170, 215, 255, 0.72),
+        -58px 0 72px 28px rgba(135, 195, 255, 0.35) !important;
     opacity: 1 !important;
 }
 
 .room-scene.partial-led-edges .wall-led-light.right-long.side-led-cool {
     box-shadow:
-        8px 0 18px 6px rgba(220, 240, 255, 0.92),
-        24px 0 38px 14px rgba(170, 215, 255, 0.6),
-        45px 0 60px 22px rgba(135, 195, 255, 0.25) !important;
+        12px 0 22px 8px rgba(220, 240, 255, 0.96),
+        32px 0 46px 18px rgba(170, 215, 255, 0.72),
+        58px 0 72px 28px rgba(135, 195, 255, 0.35) !important;
     opacity: 1 !important;
 }
 
