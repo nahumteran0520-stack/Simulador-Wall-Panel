@@ -535,7 +535,7 @@ body {
 
 .floating-furniture.centro-aereo-tv {
     --furn-width: 54%;
-    --furn-max-width: 700px;
+    --furn-max-width: 660px;
     --furn-base-bottom: 6%;
     --furn-scale-x: 1.02;
 }
