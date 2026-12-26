@@ -444,8 +444,17 @@ body {
     z-index: 6;
     pointer-events: none;
     overflow: hidden;
-    /* Recorte firme arriba (esquina izq.) y abajo (piso) para mantener simetría */
-    clip-path: inset(6.2% 0.6% 9.2% 3.2%);
+    /* Alineado al borde superior/derecho del WPC y cortado antes del piso */
+    clip-path: polygon(
+        1.6% 0%,
+        100% 0%,
+        100% 96.5%,
+        90.8% 96.5%,
+        89.5% 74%,
+        76% 52%,
+        55% 34%,
+        28% 17%
+    );
     display: none;
 }
 
@@ -472,14 +481,14 @@ body {
 
 .curve-angular-trim {
     stroke: var(--curve-trim-color, #4a3222);
-    stroke-width: 4.5;
-    transform: none;
+    stroke-width: 4;
+    transform: translate(0px, 0px);
 }
 
 .curve-angular-highlight {
-    stroke: rgba(255, 255, 255, 0.28);
-    stroke-width: 1.1;
-    transform: none;
+    stroke: rgba(255, 255, 255, 0.22);
+    stroke-width: 1;
+    transform: translate(0px, 0px);
 }
 
 .room-scene.curve-mode .curve-angular-trim,
@@ -637,7 +646,7 @@ body {
 .floating-furniture.modulo-aereo { --furn-width: 52%; --furn-max-width: 1080px; --furn-base-bottom: 4%; --furn-scale-x: 1.05; }
 .floating-furniture.mueble-aereo-b { --furn-width: 52%; --furn-max-width: 860px; --furn-base-bottom: 4%; --furn-scale-x: 1.05; }
 .floating-furniture.mueble-base { --furn-width: 56%; --furn-max-width: 560px; --furn-base-bottom: -10%; --furn-scale-x: 1.05; }
-.floating-furniture.biblioteca { --furn-width: 34%; --furn-max-width: 520px; --furn-base-bottom: 6%; --furn-scale-x: 1; }
+.floating-furniture.biblioteca { --furn-width: 38%; --furn-max-width: 580px; --furn-base-bottom: 6%; --furn-scale-x: 1; }
 
 .floating-furniture.warm-tint {
     filter:
