@@ -33,8 +33,8 @@ body {
 }
 
 .home-content {
-    background-color: #FFCC00; /* Amarillo Corporativo EPA */
-    border: 4px solid #ffffff; /* Bordes blancos limpios */
+    background-color: #FFCC00;
+    border: 4px solid #ffffff;
     padding: 45px;
     border-radius: 18px;
     text-align: center;
@@ -45,13 +45,13 @@ body {
 .home-content h1 {
     font-size: 38px;
     margin-bottom: 15px;
-    color: #0072CE; /* Letras azules corporativas */
+    color: #0072CE;
     font-weight: 800;
 }
 
 .home-content p {
     font-size: 16px;
-    color: #004c99; /* Azul fuerte para perfecta legibilidad sobre amarillo */
+    color: #004c99;
     margin-bottom: 35px;
     line-height: 1.5;
     font-weight: 600;
@@ -64,7 +64,7 @@ body {
 }
 
 .home-content .main-action-btn {
-    background-color: #0072CE !important; /* Botones en azul corporativo para resaltar */
+    background-color: #0072CE !important;
     color: #ffffff !important;
     border: 2px solid #ffffff !important;
     font-weight: 700;
@@ -444,7 +444,8 @@ body {
     z-index: 6;
     pointer-events: none;
     overflow: hidden;
-    clip-path: inset(3.5% 0.5% 1.8% 2.2%);
+    /* Recorte firme arriba (esquina izq.) y abajo (piso) para mantener simetría */
+    clip-path: inset(6.2% 0.6% 9.2% 3.2%);
     display: none;
 }
 
@@ -469,16 +470,15 @@ body {
     vector-effect: non-scaling-stroke;
 }
 
-/* Angular adaptable al Wall Panel, sin asomarse por arriba ni por el piso */
 .curve-angular-trim {
     stroke: var(--curve-trim-color, #4a3222);
-    stroke-width: 5;
+    stroke-width: 4.5;
     transform: none;
 }
 
 .curve-angular-highlight {
-    stroke: rgba(255, 255, 255, 0.32);
-    stroke-width: 1.2;
+    stroke: rgba(255, 255, 255, 0.28);
+    stroke-width: 1.1;
     transform: none;
 }
 
@@ -487,58 +487,59 @@ body {
     opacity: 1;
 }
 
-/* Proyección LED hacia afuera (blanco real sin tinte azul) */
+/* Proyección LED curva (más presencia realista) */
 .curve-led-core {
-    stroke-width: 2;
+    stroke-width: 2.6;
     transform: translate(-2px, 2px);
 }
 
 .curve-led-mid {
-    stroke-width: 7;
-    filter: blur(4px);
+    stroke-width: 10;
+    filter: blur(5px);
     transform: translate(-6px, 6px);
 }
 
 .curve-led-glow {
-    stroke-width: 18;
-    filter: blur(11px);
-    transform: translate(-11px, 10px);
+    stroke-width: 26;
+    filter: blur(14px);
+    transform: translate(-12px, 11px);
 }
 
-/* Luz Cálida (2700K–3000K realista) */
+/* Luz Cálida Curva (2700K–3000K realista) */
 .room-scene.curve-mode.curve-led-warm .curve-led-core {
-    stroke: #fffdf5;
-    opacity: 0.96;
+    stroke: #fffef7;
+    opacity: 0.99;
 }
 .room-scene.curve-mode.curve-led-warm .curve-led-mid {
-    stroke: rgba(255, 214, 130, 0.72);
-    opacity: 0.92;
+    stroke: rgba(255, 214, 125, 0.84);
+    opacity: 0.96;
 }
 .room-scene.curve-mode.curve-led-warm .curve-led-glow {
-    stroke: rgba(255, 188, 92, 0.42);
+    stroke: rgba(255, 184, 78, 0.56);
+    opacity: 0.92;
+}
+
+/* Luz Fría / Blanca Real Curva */
+.room-scene.curve-mode.curve-led-cool .curve-led-core {
+    stroke: #ffffff;
+    opacity: 1;
+}
+.room-scene.curve-mode.curve-led-cool .curve-led-mid {
+    stroke: rgba(248, 250, 252, 0.82);
+    opacity: 0.94;
+}
+.room-scene.curve-mode.curve-led-cool .curve-led-glow {
+    stroke: rgba(226, 232, 240, 0.48);
     opacity: 0.88;
 }
 
-/* Luz Fría / Blanca Real (4000K–5000K neutra, sin tinte azul eléctrico) */
-.room-scene.curve-mode.curve-led-cool .curve-led-core {
-    stroke: #ffffff;
-    opacity: 0.98;
-}
-.room-scene.curve-mode.curve-led-cool .curve-led-mid {
-    stroke: rgba(248, 250, 252, 0.70);
-    opacity: 0.90;
-}
-.room-scene.curve-mode.curve-led-cool .curve-led-glow {
-    stroke: rgba(226, 232, 240, 0.36);
-    opacity: 0.84;
-}
-
-/* --- REFLEJO DE LUZ HACIA AFUERA (SIN LÍNEA OSCURA) --- */
+/* --- LUCES VERTICALES / LATERALES (CENTRO BLANCO + ALUMBRADO REALISTA) --- */
 .wall-led-light {
     position: absolute;
-    width: 0px;
-    background: transparent !important;
-    border: none !important;
+    width: 3px;
+    border-radius: 999px;
+    background: transparent;
+    border: none;
     z-index: 6;
     pointer-events: none;
     transition: all 0.3s ease;
@@ -596,7 +597,7 @@ body {
     z-index: 5; 
 }
 
-/* --- MUEBLE AÉREO BASE Y DIMENSIONES POR MODELO (POSICIÓN FIJA EN PÍXELES) --- */
+/* --- MUEBLE AÉREO BASE Y DIMENSIONES POR MODELO --- */
 .floating-furniture {
     --furn-base-bottom: -12%;
     --furn-x-px: 0px;
@@ -627,62 +628,16 @@ body {
         saturate(0.96);
 }
 
-.floating-furniture.dragging {
-    cursor: grabbing;
-}
+.floating-furniture.dragging { cursor: grabbing; }
+.floating-furniture.secondary-furniture { z-index: 7; }
 
-.floating-furniture.secondary-furniture {
-    z-index: 7;
-}
-
-.floating-furniture.mueble-blanco {
-    --furn-width: 56%;
-    --furn-max-width: 820px;
-    --furn-base-bottom: -12%;
-    --furn-scale-x: 1.18;
-}
-
-.floating-furniture.mueble-bardolino {
-    --furn-width: 56%;
-    --furn-max-width: 720px;
-    --furn-base-bottom: -9%;
-    --furn-scale-x: 1.08;
-}
-
-.floating-furniture.centro-aereo-tv {
-    --furn-width: 54%;
-    --furn-max-width: 660px;
-    --furn-base-bottom: 6%;
-    --furn-scale-x: 1.02;
-}
-
-.floating-furniture.modulo-aereo {
-    --furn-width: 52%;
-    --furn-max-width: 1080px;
-    --furn-base-bottom: 4%;
-    --furn-scale-x: 1.05;
-}
-
-.floating-furniture.mueble-aereo-b {
-    --furn-width: 52%;
-    --furn-max-width: 860px;
-    --furn-base-bottom: 4%;
-    --furn-scale-x: 1.05;
-}
-
-.floating-furniture.mueble-base {
-    --furn-width: 56%;
-    --furn-max-width: 560px;
-    --furn-base-bottom: -10%;
-    --furn-scale-x: 1.05;
-}
-
-.floating-furniture.biblioteca {
-    --furn-width: 34%;
-    --furn-max-width: 520px;
-    --furn-base-bottom: 6%;
-    --furn-scale-x: 1;
-}
+.floating-furniture.mueble-blanco { --furn-width: 56%; --furn-max-width: 820px; --furn-base-bottom: -12%; --furn-scale-x: 1.18; }
+.floating-furniture.mueble-bardolino { --furn-width: 56%; --furn-max-width: 720px; --furn-base-bottom: -9%; --furn-scale-x: 1.08; }
+.floating-furniture.centro-aereo-tv { --furn-width: 54%; --furn-max-width: 660px; --furn-base-bottom: 6%; --furn-scale-x: 1.02; }
+.floating-furniture.modulo-aereo { --furn-width: 52%; --furn-max-width: 1080px; --furn-base-bottom: 4%; --furn-scale-x: 1.05; }
+.floating-furniture.mueble-aereo-b { --furn-width: 52%; --furn-max-width: 860px; --furn-base-bottom: 4%; --furn-scale-x: 1.05; }
+.floating-furniture.mueble-base { --furn-width: 56%; --furn-max-width: 560px; --furn-base-bottom: -10%; --furn-scale-x: 1.05; }
+.floating-furniture.biblioteca { --furn-width: 34%; --furn-max-width: 520px; --furn-base-bottom: 6%; --furn-scale-x: 1; }
 
 .floating-furniture.warm-tint {
     filter:
@@ -694,11 +649,9 @@ body {
         sepia(0.11);
 }
 
-.floating-furniture.hidden {
-    display: none;
-}
+.floating-furniture.hidden { display: none; }
 
-/* --- TELEVISOR PNG TRANSPARENTE (POSICIÓN FIJA EN PÍXELES) --- */
+/* --- TELEVISOR PNG TRANSPARENTE --- */
 .floating-tv {
     --tv-base-bottom: 28%;
     --tv-x-px: 0px;
@@ -722,83 +675,83 @@ body {
         drop-shadow(0px 14px 20px rgba(0, 0, 0, 0.22));
 }
 
-.floating-tv.dragging {
-    cursor: grabbing;
-}
-
-.floating-tv.hidden {
-    display: none;
-}
+.floating-tv.dragging { cursor: grabbing; }
+.floating-tv.hidden { display: none; }
 
 /* --- LUCES LED CON NÚCLEO BLANCO REAL Y REFLEJO HACIA AFUERA --- */
 .central-panel.led-warm {
-    box-shadow: 0 0 8px 4px rgba(255, 255, 220, 0.95), 0 0 30px 10px rgba(255, 225, 120, 0.65), 0 15px 35px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 10px 4px rgba(255, 255, 230, 0.96), 0 0 38px 14px rgba(255, 220, 110, 0.72), 0 15px 35px rgba(0, 0, 0, 0.4);
 }
 
 .central-panel.led-cool {
     box-shadow:
-        0 0 6px 2px rgba(255, 255, 255, 0.92),
-        0 0 22px 6px rgba(248, 250, 252, 0.55),
+        0 0 8px 3px rgba(255, 255, 255, 0.96),
+        0 0 28px 10px rgba(248, 250, 252, 0.65),
         0 15px 35px rgba(0, 0, 0, 0.32);
 }
 
 .wall-led-light.side-led-warm {
+    background: #fffef6 !important;
     box-shadow:
-        0 0 6px 2px rgba(255, 255, 238, 0.96),
-        0 0 16px 7px rgba(255, 226, 120, 0.72),
-        0 0 34px 16px rgba(255, 202, 75, 0.38) !important;
+        0 0 5px 1px rgba(255, 255, 242, 1),
+        0 0 16px 6px rgba(255, 224, 115, 0.85),
+        0 0 38px 16px rgba(255, 198, 72, 0.48),
+        0 0 64px 26px rgba(255, 180, 48, 0.20) !important;
     opacity: 1 !important;
 }
 
 .wall-led-light.side-led-cool {
+    background: #ffffff !important;
     box-shadow:
-        0 0 5px 2px rgba(255, 255, 255, 0.92),
-        0 0 14px 5px rgba(241, 245, 249, 0.55),
-        0 0 28px 10px rgba(203, 213, 225, 0.25) !important;
+        0 0 5px 1px rgba(255, 255, 255, 1),
+        0 0 15px 5px rgba(248, 250, 252, 0.78),
+        0 0 34px 13px rgba(226, 232, 240, 0.38),
+        0 0 58px 22px rgba(203, 213, 225, 0.16) !important;
     opacity: 1 !important;
 }
 
 .room-scene.partial-led-edges .wall-led-light.left-long.side-led-warm {
+    background: #fffef6 !important;
     box-shadow:
-        -4px 0 6px 2px rgba(255, 255, 238, 0.98),
-        -14px 0 20px 7px rgba(255, 226, 120, 0.76),
-        -32px 0 42px 16px rgba(255, 202, 75, 0.45),
-        -56px 0 68px 26px rgba(255, 185, 45, 0.18) !important;
+        -2px 0 5px 1px rgba(255, 255, 242, 1),
+        -12px 0 20px 7px rgba(255, 224, 115, 0.88),
+        -32px 0 46px 18px rgba(255, 198, 72, 0.54),
+        -64px 0 78px 30px rgba(255, 180, 48, 0.24) !important;
     opacity: 1 !important;
 }
 
 .room-scene.partial-led-edges .wall-led-light.right-long.side-led-warm {
+    background: #fffef6 !important;
     box-shadow:
-        4px 0 6px 2px rgba(255, 255, 238, 0.98),
-        14px 0 20px 7px rgba(255, 226, 120, 0.76),
-        32px 0 42px 16px rgba(255, 202, 75, 0.45),
-        56px 0 68px 26px rgba(255, 185, 45, 0.18) !important;
+        2px 0 5px 1px rgba(255, 255, 242, 1),
+        12px 0 20px 7px rgba(255, 224, 115, 0.88),
+        32px 0 46px 18px rgba(255, 198, 72, 0.54),
+        64px 0 78px 30px rgba(255, 180, 48, 0.24) !important;
     opacity: 1 !important;
 }
 
 .room-scene.partial-led-edges .wall-led-light.left-long.side-led-cool {
+    background: #ffffff !important;
     box-shadow:
-        -4px 0 6px 2px rgba(255, 255, 255, 0.95),
-        -14px 0 20px 7px rgba(248, 250, 252, 0.62),
-        -32px 0 42px 16px rgba(226, 232, 240, 0.30),
-        -56px 0 68px 26px rgba(203, 213, 225, 0.14) !important;
+        -2px 0 5px 1px rgba(255, 255, 255, 1),
+        -12px 0 20px 7px rgba(248, 250, 252, 0.78),
+        -32px 0 46px 18px rgba(226, 232, 240, 0.40),
+        -64px 0 78px 30px rgba(203, 213, 225, 0.18) !important;
     opacity: 1 !important;
 }
 
 .room-scene.partial-led-edges .wall-led-light.right-long.side-led-cool {
+    background: #ffffff !important;
     box-shadow:
-        4px 0 6px 2px rgba(255, 255, 255, 0.95),
-        14px 0 20px 7px rgba(248, 250, 252, 0.62),
-        32px 0 42px 16px rgba(226, 232, 240, 0.30),
-        56px 0 68px 26px rgba(203, 213, 225, 0.14) !important;
+        2px 0 5px 1px rgba(255, 255, 255, 1),
+        12px 0 20px 7px rgba(248, 250, 252, 0.78),
+        32px 0 46px 18px rgba(226, 232, 240, 0.40),
+        64px 0 78px 30px rgba(203, 213, 225, 0.18) !important;
     opacity: 1 !important;
 }
 
 @media (max-width: 900px) {
-    #sim-back-btn {
-        top: 10px;
-        left: 10px;
-    }
+    #sim-back-btn { top: 10px; left: 10px; }
 
     #mobile-toggle-btn {
         display: inline-block;
@@ -816,9 +769,7 @@ body {
         cursor: pointer;
     }
 
-    #close-catalog-btn {
-        display: inline-block;
-    }
+    #close-catalog-btn { display: inline-block; }
 
     #catalog-sidebar {
         position: fixed;
@@ -829,9 +780,7 @@ body {
         z-index: 30;
     }
 
-    #catalog-sidebar.mobile-open {
-        transform: translateX(0);
-    }
+    #catalog-sidebar.mobile-open { transform: translateX(0); }
 }
 
 @media (max-width: 768px) and (orientation: portrait) {
