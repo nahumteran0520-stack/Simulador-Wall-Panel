@@ -36,11 +36,13 @@ let tvDragInfo = {
 
 function getFurnitureClassByFile(furnitureFile) {
     if (!furnitureFile) return 'mueble-blanco';
-    if (furnitureFile.includes('mueble-aereo-b')) return 'mueble-aereo-b';
-    if (furnitureFile.includes('mueble-base')) return 'mueble-base';
-    if (furnitureFile.includes('bardolino')) return 'mueble-bardolino';
-    if (furnitureFile.includes('centro')) return 'centro-aereo-tv';
-    if (furnitureFile.includes('modulo')) return 'modulo-aereo';
+    const normalized = furnitureFile.toLowerCase();
+    if (normalized.includes('mueble-aereo-b')) return 'mueble-aereo-b';
+    if (normalized.includes('mueble-base')) return 'mueble-base';
+    if (normalized.includes('bardolino')) return 'mueble-bardolino';
+    if (normalized.includes('centro')) return 'centro-aereo-tv';
+    if (normalized.includes('modulo')) return 'modulo-aereo';
+    if (normalized.includes('biblioteca')) return 'biblioteca';
     return 'mueble-blanco';
 }
 
@@ -337,7 +339,15 @@ function changeFurniture(furnitureFile, btn) {
     const targetEl = useSecondary && secondaryFurniture ? secondaryFurniture : primaryFurniture;
     const targetKey = targetEl === secondaryFurniture ? 'secondary' : 'primary';
 
-    targetEl.classList.remove('mueble-blanco', 'mueble-bardolino', 'centro-aereo-tv', 'modulo-aereo', 'mueble-aereo-b', 'mueble-base');
+    targetEl.classList.remove(
+        'mueble-blanco',
+        'mueble-bardolino',
+        'centro-aereo-tv',
+        'modulo-aereo',
+        'mueble-aereo-b',
+        'mueble-base',
+        'biblioteca'
+    );
     const modelClass = getFurnitureClassByFile(furnitureFile);
     targetEl.classList.add(modelClass);
 
@@ -352,7 +362,7 @@ function changeFurniture(furnitureFile, btn) {
     activeFurnitureTarget = targetKey;
     syncTargetButtonsUI();
 
-    if (furnitureFile.includes('centro')) {
+    if (furnitureFile.toLowerCase().includes('centro')) {
         changeTexture('none', null);
     }
 }
