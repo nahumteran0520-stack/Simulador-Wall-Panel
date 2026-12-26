@@ -208,21 +208,16 @@
                         <clipPath id="wpcCurveClip" clipPathUnits="objectBoundingBox">
                             <path d="M 0.015 0 L 1 0 L 1 1 L 0.91 1 C 0.91 0.64, 0.78 0.42, 0.56 0.30 C 0.34 0.18, 0.16 0.09, 0.015 0 Z"></path>
                         </clipPath>
-
-                        <!-- Recorte estricto dentro del alto útil de la pared -->
-                        <clipPath id="curveBoundsClip" clipPathUnits="userSpaceOnUse">
-                            <rect x="15" y="18" width="970" height="664"></rect>
-                        </clipPath>
                     </defs>
 
-                    <g clip-path="url(#curveBoundsClip)">
-                        <path class="curve-led-glow" d="M 15 18 C 160 66, 340 128, 560 212 C 780 296, 910 448, 910 680"></path>
-                        <path class="curve-led-mid" d="M 15 18 C 160 66, 340 128, 560 212 C 780 296, 910 448, 910 680"></path>
-                        <path class="curve-led-core" d="M 15 18 C 160 66, 340 128, 560 212 C 780 296, 910 448, 910 680"></path>
+                    <g>
+                        <path class="curve-led-glow" d="M 22 14 C 165 68, 342 128, 560 212 C 778 296, 908 448, 908 684"></path>
+                        <path class="curve-led-mid" d="M 22 14 C 165 68, 342 128, 560 212 C 778 296, 908 448, 908 684"></path>
+                        <path class="curve-led-core" d="M 22 14 C 165 68, 342 128, 560 212 C 778 296, 908 448, 908 684"></path>
 
                         <!-- Angular adaptable al color del Wall Panel -->
-                        <path class="curve-angular-trim" d="M 15 18 C 160 66, 340 128, 560 212 C 780 296, 910 448, 910 680"></path>
-                        <path class="curve-angular-highlight" d="M 15 18 C 160 66, 340 128, 560 212 C 780 296, 910 448, 910 680"></path>
+                        <path class="curve-angular-trim" d="M 22 14 C 165 68, 342 128, 560 212 C 778 296, 908 448, 908 684"></path>
+                        <path class="curve-angular-highlight" d="M 22 14 C 165 68, 342 128, 560 212 C 778 296, 908 448, 908 684"></path>
                     </g>
                 </svg>
 
