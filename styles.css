@@ -455,15 +455,14 @@ body {
     transition: opacity 0.25s ease;
 }
 
-/* Angular pegado al filo (sombra sutil + bisel muy fino) */
+/* Angular pegado al filo, sin sobresalir */
 .curve-angular-trim {
     stroke: rgba(24, 19, 15, 0.72);
-    stroke-width: 4.5;
-    transform: translate(1.5px, 1.5px);
+    stroke-width: 4;
 }
 
 .curve-angular-highlight {
-    stroke: rgba(255, 255, 255, 0.22);
+    stroke: rgba(255, 255, 255, 0.24);
     stroke-width: 1;
 }
 
@@ -474,48 +473,48 @@ body {
 
 /* Proyección LED hacia afuera (desplazada levemente hacia la pared lisa) */
 .curve-led-core {
-    stroke-width: 2;
-    transform: translate(-2px, 2px);
+    stroke-width: 2.2;
+    transform: translate(-3px, 3px);
 }
 
 .curve-led-mid {
-    stroke-width: 7;
-    filter: blur(3.5px);
-    transform: translate(-5px, 5px);
+    stroke-width: 8;
+    filter: blur(4px);
+    transform: translate(-7px, 7px);
 }
 
 .curve-led-glow {
-    stroke-width: 18;
-    filter: blur(11px);
-    transform: translate(-11px, 10px);
+    stroke-width: 20;
+    filter: blur(12px);
+    transform: translate(-14px, 13px);
 }
 
 /* Luz Cálida (2700K–3000K realista) */
 .room-scene.curve-mode.curve-led-warm .curve-led-core {
     stroke: #fffdf5;
-    opacity: 0.95;
+    opacity: 0.96;
 }
 .room-scene.curve-mode.curve-led-warm .curve-led-mid {
-    stroke: rgba(255, 214, 130, 0.65);
-    opacity: 0.9;
+    stroke: rgba(255, 214, 130, 0.72);
+    opacity: 0.92;
 }
 .room-scene.curve-mode.curve-led-warm .curve-led-glow {
-    stroke: rgba(255, 188, 92, 0.36);
-    opacity: 0.85;
+    stroke: rgba(255, 188, 92, 0.42);
+    opacity: 0.88;
 }
 
 /* Luz Fría / Blanca Real (4000K–5000K neutra, sin tinte azul eléctrico) */
 .room-scene.curve-mode.curve-led-cool .curve-led-core {
     stroke: #ffffff;
-    opacity: 0.96;
+    opacity: 0.98;
 }
 .room-scene.curve-mode.curve-led-cool .curve-led-mid {
-    stroke: rgba(248, 250, 252, 0.62);
-    opacity: 0.88;
+    stroke: rgba(248, 250, 252, 0.70);
+    opacity: 0.90;
 }
 .room-scene.curve-mode.curve-led-cool .curve-led-glow {
-    stroke: rgba(226, 232, 240, 0.32);
-    opacity: 0.82;
+    stroke: rgba(226, 232, 240, 0.36);
+    opacity: 0.84;
 }
 
 /* --- REFLEJO DE LUZ HACIA AFUERA (SIN LÍNEA OSCURA) --- */
@@ -660,6 +659,13 @@ body {
     --furn-max-width: 560px;
     --furn-base-bottom: -10%;
     --furn-scale-x: 1.05;
+}
+
+.floating-furniture.biblioteca {
+    --furn-width: 24%;
+    --furn-max-width: 340px;
+    --furn-base-bottom: 10%;
+    --furn-scale-x: 1;
 }
 
 .floating-furniture.warm-tint {
