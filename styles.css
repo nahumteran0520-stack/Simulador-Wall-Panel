@@ -434,7 +434,7 @@ body {
     clip-path: url(#wpcCurveClip);
 }
 
-/* --- MODO CURVO ORGÁNICO (RECORTADO EXACTO A LA PARED) --- */
+/* --- MODO CURVO ORGÁNICO (TRAZO CONTINUO Y SIN CORTES) --- */
 .wall-curve-led-svg {
     position: absolute;
     top: 8.5%;
@@ -443,18 +443,8 @@ body {
     height: 82%;
     z-index: 6;
     pointer-events: none;
-    overflow: hidden;
-    /* Alineado al borde superior/derecho del WPC y cortado antes del piso */
-    clip-path: polygon(
-        1.6% 0%,
-        100% 0%,
-        100% 96.5%,
-        90.8% 96.5%,
-        89.5% 74%,
-        76% 52%,
-        55% 34%,
-        28% 17%
-    );
+    overflow: visible;
+    clip-path: none;
     display: none;
 }
 
@@ -472,23 +462,24 @@ body {
 .curve-angular-trim,
 .curve-angular-highlight {
     fill: none;
-    stroke-linecap: butt;
+    stroke-linecap: round;
     stroke-linejoin: round;
     opacity: 0;
     transition: opacity 0.25s ease, stroke 0.25s ease;
     vector-effect: non-scaling-stroke;
 }
 
+/* Angular pegado al filo del WPC, sin desfasarse */
 .curve-angular-trim {
     stroke: var(--curve-trim-color, #4a3222);
-    stroke-width: 4;
-    transform: translate(0px, 0px);
+    stroke-width: 3.5;
+    transform: none;
 }
 
 .curve-angular-highlight {
     stroke: rgba(255, 255, 255, 0.22);
     stroke-width: 1;
-    transform: translate(0px, 0px);
+    transform: none;
 }
 
 .room-scene.curve-mode .curve-angular-trim,
@@ -496,36 +487,36 @@ body {
     opacity: 1;
 }
 
-/* Proyección LED curva (más presencia realista) */
+/* LED curvo con núcleo blanco y halo suave hacia el fondo */
 .curve-led-core {
-    stroke-width: 2.6;
-    transform: translate(-2px, 2px);
+    stroke-width: 2.5;
+    transform: translate(-1.5px, 1.5px);
 }
 
 .curve-led-mid {
-    stroke-width: 10;
+    stroke-width: 9;
     filter: blur(5px);
-    transform: translate(-6px, 6px);
+    transform: translate(-4px, 4px);
 }
 
 .curve-led-glow {
-    stroke-width: 26;
-    filter: blur(14px);
-    transform: translate(-12px, 11px);
+    stroke-width: 22;
+    filter: blur(13px);
+    transform: translate(-8px, 8px);
 }
 
-/* Luz Cálida Curva (2700K–3000K realista) */
+/* Luz Cálida Curva */
 .room-scene.curve-mode.curve-led-warm .curve-led-core {
-    stroke: #fffef7;
-    opacity: 0.99;
+    stroke: #fffef8;
+    opacity: 1;
 }
 .room-scene.curve-mode.curve-led-warm .curve-led-mid {
-    stroke: rgba(255, 214, 125, 0.84);
-    opacity: 0.96;
+    stroke: rgba(255, 220, 128, 0.85);
+    opacity: 0.92;
 }
 .room-scene.curve-mode.curve-led-warm .curve-led-glow {
-    stroke: rgba(255, 184, 78, 0.56);
-    opacity: 0.92;
+    stroke: rgba(255, 192, 82, 0.45);
+    opacity: 0.82;
 }
 
 /* Luz Fría / Blanca Real Curva */
@@ -534,12 +525,12 @@ body {
     opacity: 1;
 }
 .room-scene.curve-mode.curve-led-cool .curve-led-mid {
-    stroke: rgba(248, 250, 252, 0.82);
-    opacity: 0.94;
+    stroke: rgba(248, 250, 252, 0.80);
+    opacity: 0.9;
 }
 .room-scene.curve-mode.curve-led-cool .curve-led-glow {
-    stroke: rgba(226, 232, 240, 0.48);
-    opacity: 0.88;
+    stroke: rgba(226, 232, 240, 0.40);
+    opacity: 0.78;
 }
 
 /* --- LUCES VERTICALES / LATERALES (CENTRO BLANCO + ALUMBRADO REALISTA) --- */
