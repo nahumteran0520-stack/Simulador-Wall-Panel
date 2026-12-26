@@ -196,7 +196,7 @@
         </aside>
 
         <div id="simulator-viewport">
-            <div class="room-scene" id="roomScene">
+            <div class="room-scene wpc-theme-wpcarena" id="roomScene">
                 <div class="full-background-wall wall-width-full" id="fullBackgroundWall"></div>
                 
                 <!-- Div para la luz ambiental y sombras en la pared -->
@@ -208,15 +208,22 @@
                         <clipPath id="wpcCurveClip" clipPathUnits="objectBoundingBox">
                             <path d="M 0.015 0 L 1 0 L 1 1 L 0.91 1 C 0.91 0.64, 0.78 0.42, 0.56 0.30 C 0.34 0.18, 0.16 0.09, 0.015 0 Z"></path>
                         </clipPath>
+
+                        <!-- Recorte estricto dentro del alto útil de la pared -->
+                        <clipPath id="curveBoundsClip" clipPathUnits="userSpaceOnUse">
+                            <rect x="0" y="12" width="1000" height="672"></rect>
+                        </clipPath>
                     </defs>
 
-                    <path class="curve-led-glow" d="M 22 6 C 165 66, 342 128, 560 212 C 778 296, 908 448, 908 692"></path>
-                    <path class="curve-led-mid" d="M 22 6 C 165 66, 342 128, 560 212 C 778 296, 908 448, 908 692"></path>
-                    <path class="curve-led-core" d="M 22 6 C 165 66, 342 128, 560 212 C 778 296, 908 448, 908 692"></path>
+                    <g clip-path="url(#curveBoundsClip)">
+                        <path class="curve-led-glow" d="M 22 14 C 165 68, 342 128, 560 212 C 778 296, 908 448, 908 684"></path>
+                        <path class="curve-led-mid" d="M 22 14 C 165 68, 342 128, 560 212 C 778 296, 908 448, 908 684"></path>
+                        <path class="curve-led-core" d="M 22 14 C 165 68, 342 128, 560 212 C 778 296, 908 448, 908 684"></path>
 
-                    <!-- Angular / perfil pegado al filo sin asomarse -->
-                    <path class="curve-angular-trim" d="M 22 6 C 165 66, 342 128, 560 212 C 778 296, 908 448, 908 692"></path>
-                    <path class="curve-angular-highlight" d="M 22 6 C 165 66, 342 128, 560 212 C 778 296, 908 448, 908 692"></path>
+                        <!-- Angular adaptable al color del Wall Panel -->
+                        <path class="curve-angular-trim" d="M 22 14 C 165 68, 342 128, 560 212 C 778 296, 908 448, 908 684"></path>
+                        <path class="curve-angular-highlight" d="M 22 14 C 165 68, 342 128, 560 212 C 778 296, 908 448, 908 684"></path>
+                    </g>
                 </svg>
 
                 <div class="wall-led-light left-long" id="leftLong"></div>
