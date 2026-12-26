@@ -364,7 +364,7 @@ body {
 
 /* --- ESCENA (PC) --- */
 .room-scene {
-    --curve-trim-color: rgba(42, 34, 28, 0.85);
+    --curve-trim-color: #4a3222;
 
     width: 100%;
     height: 100%;
@@ -380,13 +380,13 @@ body {
 }
 
 /* Colores del perfil angular según el Wall Panel WPC */
-.room-scene.wpc-theme-wpcarena       { --curve-trim-color: #b89f7d; }
-.room-scene.wpc-theme-wpcgris        { --curve-trim-color: #6b7280; }
-.room-scene.wpc-theme-wpcnegro       { --curve-trim-color: #1f242b; }
-.room-scene.wpc-theme-wpcwengue      { --curve-trim-color: #3a271d; }
-.room-scene.wpc-theme-wpcblanco      { --curve-trim-color: #d8dce2; }
-.room-scene.wpc-theme-wpcmaderanegro { --curve-trim-color: #23201e; }
-.room-scene.wpc-theme-wpcmarron      { --curve-trim-color: #6e472b; }
+.room-scene.wpc-theme-wpcarena       { --curve-trim-color: #c8ad7f; }
+.room-scene.wpc-theme-wpcgris        { --curve-trim-color: #7c8594; }
+.room-scene.wpc-theme-wpcnegro       { --curve-trim-color: #2d333b; }
+.room-scene.wpc-theme-wpcwengue      { --curve-trim-color: #5a3f2d; }
+.room-scene.wpc-theme-wpcblanco      { --curve-trim-color: #e2e6ec; }
+.room-scene.wpc-theme-wpcmaderanegro { --curve-trim-color: #46403c; }
+.room-scene.wpc-theme-wpcmarron      { --curve-trim-color: #855635; }
 .room-scene.wpc-theme-none           { --curve-trim-color: #94a3b8; }
 
 .full-background-wall {
@@ -444,7 +444,7 @@ body {
     z-index: 6;
     pointer-events: none;
     overflow: hidden;
-    clip-path: inset(2px 0px 2px 0px);
+    clip-path: inset(3.5% 0.5% 1.8% 2.2%);
     display: none;
 }
 
@@ -465,19 +465,21 @@ body {
     stroke-linecap: butt;
     stroke-linejoin: round;
     opacity: 0;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.25s ease, stroke 0.25s ease;
     vector-effect: non-scaling-stroke;
 }
 
 /* Angular adaptable al Wall Panel, sin asomarse por arriba ni por el piso */
 .curve-angular-trim {
-    stroke: var(--curve-trim-color);
-    stroke-width: 3.5;
+    stroke: var(--curve-trim-color, #4a3222);
+    stroke-width: 5;
+    transform: none;
 }
 
 .curve-angular-highlight {
-    stroke: rgba(255, 255, 255, 0.25);
-    stroke-width: 1;
+    stroke: rgba(255, 255, 255, 0.32);
+    stroke-width: 1.2;
+    transform: none;
 }
 
 .room-scene.curve-mode .curve-angular-trim,
