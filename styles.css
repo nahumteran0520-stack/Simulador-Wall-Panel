@@ -422,7 +422,7 @@ body {
     clip-path: url(#wpcCurveClip);
 }
 
-/* --- MODO CURVO ORGÁNICO (CONTENIDO, SIN SOBRESALIR) --- */
+/* --- MODO CURVO ORGÁNICO (RECORTADO EXACTO A LA PARED) --- */
 .wall-curve-led-svg {
     position: absolute;
     top: 8.5%;
@@ -432,6 +432,7 @@ body {
     z-index: 6;
     pointer-events: none;
     overflow: hidden;
+    clip-path: inset(2px 0px 2px 0px);
     display: none;
 }
 
@@ -453,16 +454,17 @@ body {
     stroke-linejoin: round;
     opacity: 0;
     transition: opacity 0.25s ease;
+    vector-effect: non-scaling-stroke;
 }
 
-/* Angular pegado al filo, sin sobresalir */
+/* Angular pegado al filo, sin asomarse por arriba ni por el piso */
 .curve-angular-trim {
     stroke: rgba(24, 19, 15, 0.72);
-    stroke-width: 4;
+    stroke-width: 3.5;
 }
 
 .curve-angular-highlight {
-    stroke: rgba(255, 255, 255, 0.24);
+    stroke: rgba(255, 255, 255, 0.22);
     stroke-width: 1;
 }
 
@@ -471,22 +473,22 @@ body {
     opacity: 1;
 }
 
-/* Proyección LED hacia afuera (desplazada levemente hacia la pared lisa) */
+/* Proyección LED hacia afuera (blanco real sin tinte azul) */
 .curve-led-core {
-    stroke-width: 2.2;
-    transform: translate(-3px, 3px);
+    stroke-width: 2;
+    transform: translate(-2px, 2px);
 }
 
 .curve-led-mid {
-    stroke-width: 8;
+    stroke-width: 7;
     filter: blur(4px);
-    transform: translate(-7px, 7px);
+    transform: translate(-6px, 6px);
 }
 
 .curve-led-glow {
-    stroke-width: 20;
-    filter: blur(12px);
-    transform: translate(-14px, 13px);
+    stroke-width: 18;
+    filter: blur(11px);
+    transform: translate(-11px, 10px);
 }
 
 /* Luz Cálida (2700K–3000K realista) */
@@ -662,9 +664,9 @@ body {
 }
 
 .floating-furniture.biblioteca {
-    --furn-width: 24%;
-    --furn-max-width: 340px;
-    --furn-base-bottom: 10%;
+    --furn-width: 34%;
+    --furn-max-width: 520px;
+    --furn-base-bottom: 6%;
     --furn-scale-x: 1;
 }
 
