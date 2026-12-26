@@ -1,6 +1,6 @@
 let currentTexture = 'blanco';
 let currentOrientation = 'vertical';
-let currentWallType = 'blanco';
+let currentWallType = 'wpcarena';
 let currentWallWidthMode = 'full';
 
 let combineFurnitureMode = false;
@@ -291,6 +291,23 @@ function actualizarVisibilidadLucesLaterales() {
     if (rightShort) rightShort.style.display = (mostrarDerecha && !esParcial) ? 'block' : 'none';
 }
 
+function syncWpcCurveTheme(wallType) {
+    const roomScene = document.getElementById('roomScene');
+    if (!roomScene) return;
+
+    roomScene.classList.remove(
+        'wpc-theme-wpcarena',
+        'wpc-theme-wpcgris',
+        'wpc-theme-wpcnegro',
+        'wpc-theme-wpcwengue',
+        'wpc-theme-wpcblanco',
+        'wpc-theme-wpcmaderanegro',
+        'wpc-theme-wpcmarron',
+        'wpc-theme-none'
+    );
+    roomScene.classList.add(`wpc-theme-${wallType || 'none'}`);
+}
+
 function changeBackgroundWall(wallType, btn) {
     document.querySelectorAll('.wpc-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
@@ -305,6 +322,7 @@ function changeBackgroundWall(wallType, btn) {
         backgroundWall.style.backgroundImage = `url('${wallType}.jpg')`;
     }
 
+    syncWpcCurveTheme(wallType);
     actualizarVisibilidadLucesLaterales();
 }
 
@@ -618,6 +636,7 @@ function registrarAccionEnSheet(categoria, detalle) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    syncWpcCurveTheme(currentWallType);
     actualizarVisibilidadLucesLaterales();
     enableFurnitureDrag(document.getElementById('floatingFurniture'), 'primary');
     enableFurnitureDrag(document.getElementById('floatingFurnitureSecondary'), 'secondary');
