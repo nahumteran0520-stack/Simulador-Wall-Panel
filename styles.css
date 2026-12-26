@@ -422,7 +422,7 @@ body {
     clip-path: url(#wpcCurveClip);
 }
 
-/* --- MODO CURVO ORGÁNICO (WPC + LED CURVO + ANGULAR) --- */
+/* --- MODO CURVO ORGÁNICO (CONTENIDO, SIN SOBRESALIR) --- */
 .wall-curve-led-svg {
     position: absolute;
     top: 8.5%;
@@ -431,6 +431,7 @@ body {
     height: 82%;
     z-index: 6;
     pointer-events: none;
+    overflow: hidden;
     display: none;
 }
 
@@ -448,38 +449,22 @@ body {
 .curve-angular-trim,
 .curve-angular-highlight {
     fill: none;
-    stroke-linecap: round;
+    stroke-linecap: butt;
     stroke-linejoin: round;
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.25s ease;
 }
 
-.curve-led-core {
-    stroke-width: 2.6;
-}
-
-.curve-led-mid {
-    stroke-width: 10;
-    filter: blur(4px);
-}
-
-.curve-led-glow {
-    stroke-width: 28;
-    filter: blur(12px);
-}
-
+/* Angular pegado al filo (sombra sutil + bisel muy fino) */
 .curve-angular-trim {
-    stroke: rgba(38, 30, 24, 0.78);
-    stroke-width: 7;
-    transform: translate(2px, 2px);
-    opacity: 0;
+    stroke: rgba(24, 19, 15, 0.72);
+    stroke-width: 4.5;
+    transform: translate(1.5px, 1.5px);
 }
 
 .curve-angular-highlight {
-    stroke: rgba(255, 255, 255, 0.32);
-    stroke-width: 1.4;
-    transform: translate(-1px, -1px);
-    opacity: 0;
+    stroke: rgba(255, 255, 255, 0.22);
+    stroke-width: 1;
 }
 
 .room-scene.curve-mode .curve-angular-trim,
@@ -487,34 +472,50 @@ body {
     opacity: 1;
 }
 
+/* Proyección LED hacia afuera (desplazada levemente hacia la pared lisa) */
+.curve-led-core {
+    stroke-width: 2;
+    transform: translate(-2px, 2px);
+}
+
+.curve-led-mid {
+    stroke-width: 7;
+    filter: blur(3.5px);
+    transform: translate(-5px, 5px);
+}
+
+.curve-led-glow {
+    stroke-width: 18;
+    filter: blur(11px);
+    transform: translate(-11px, 10px);
+}
+
+/* Luz Cálida (2700K–3000K realista) */
 .room-scene.curve-mode.curve-led-warm .curve-led-core {
-    stroke: #fffee8;
-    opacity: 1;
+    stroke: #fffdf5;
+    opacity: 0.95;
 }
-
 .room-scene.curve-mode.curve-led-warm .curve-led-mid {
-    stroke: rgba(255, 226, 120, 0.85);
-    opacity: 1;
+    stroke: rgba(255, 214, 130, 0.65);
+    opacity: 0.9;
 }
-
 .room-scene.curve-mode.curve-led-warm .curve-led-glow {
-    stroke: rgba(255, 198, 65, 0.65);
-    opacity: 1;
+    stroke: rgba(255, 188, 92, 0.36);
+    opacity: 0.85;
 }
 
+/* Luz Fría / Blanca Real (4000K–5000K neutra, sin tinte azul eléctrico) */
 .room-scene.curve-mode.curve-led-cool .curve-led-core {
-    stroke: #f5fbff;
-    opacity: 1;
+    stroke: #ffffff;
+    opacity: 0.96;
 }
-
 .room-scene.curve-mode.curve-led-cool .curve-led-mid {
-    stroke: rgba(195, 228, 255, 0.85);
-    opacity: 1;
+    stroke: rgba(248, 250, 252, 0.62);
+    opacity: 0.88;
 }
-
 .room-scene.curve-mode.curve-led-cool .curve-led-glow {
-    stroke: rgba(135, 195, 255, 0.65);
-    opacity: 1;
+    stroke: rgba(226, 232, 240, 0.32);
+    opacity: 0.82;
 }
 
 /* --- REFLEJO DE LUZ HACIA AFUERA (SIN LÍNEA OSCURA) --- */
@@ -707,13 +708,16 @@ body {
     display: none;
 }
 
-/* --- LUCES LED CON NÚCLEO BLANQUECINO Y REFLEJO HACIA AFUERA --- */
+/* --- LUCES LED CON NÚCLEO BLANCO REAL Y REFLEJO HACIA AFUERA --- */
 .central-panel.led-warm {
     box-shadow: 0 0 8px 4px rgba(255, 255, 220, 0.95), 0 0 30px 10px rgba(255, 225, 120, 0.65), 0 15px 35px rgba(0, 0, 0, 0.4);
 }
 
 .central-panel.led-cool {
-    box-shadow: 0 0 8px 4px rgba(255, 255, 255, 0.95), 0 0 30px 10px rgba(220, 240, 255, 0.8), 0 15px 35px rgba(0, 0, 0, 0.4);
+    box-shadow:
+        0 0 6px 2px rgba(255, 255, 255, 0.92),
+        0 0 22px 6px rgba(248, 250, 252, 0.55),
+        0 15px 35px rgba(0, 0, 0, 0.32);
 }
 
 .wall-led-light.side-led-warm {
@@ -726,9 +730,9 @@ body {
 
 .wall-led-light.side-led-cool {
     box-shadow:
-        0 0 6px 2px rgba(245, 251, 255, 0.96),
-        0 0 16px 7px rgba(195, 228, 255, 0.75),
-        0 0 34px 16px rgba(155, 208, 255, 0.4) !important;
+        0 0 5px 2px rgba(255, 255, 255, 0.92),
+        0 0 14px 5px rgba(241, 245, 249, 0.55),
+        0 0 28px 10px rgba(203, 213, 225, 0.25) !important;
     opacity: 1 !important;
 }
 
@@ -752,19 +756,19 @@ body {
 
 .room-scene.partial-led-edges .wall-led-light.left-long.side-led-cool {
     box-shadow:
-        -4px 0 6px 2px rgba(245, 251, 255, 0.98),
-        -14px 0 20px 7px rgba(195, 228, 255, 0.78),
-        -32px 0 42px 16px rgba(155, 208, 255, 0.46),
-        -56px 0 68px 26px rgba(125, 190, 255, 0.2) !important;
+        -4px 0 6px 2px rgba(255, 255, 255, 0.95),
+        -14px 0 20px 7px rgba(248, 250, 252, 0.62),
+        -32px 0 42px 16px rgba(226, 232, 240, 0.30),
+        -56px 0 68px 26px rgba(203, 213, 225, 0.14) !important;
     opacity: 1 !important;
 }
 
 .room-scene.partial-led-edges .wall-led-light.right-long.side-led-cool {
     box-shadow:
-        4px 0 6px 2px rgba(245, 251, 255, 0.98),
-        14px 0 20px 7px rgba(195, 228, 255, 0.78),
-        32px 0 42px 16px rgba(155, 208, 255, 0.46),
-        56px 0 68px 26px rgba(125, 190, 255, 0.2) !important;
+        4px 0 6px 2px rgba(255, 255, 255, 0.95),
+        14px 0 20px 7px rgba(248, 250, 252, 0.62),
+        32px 0 42px 16px rgba(226, 232, 240, 0.30),
+        56px 0 68px 26px rgba(203, 213, 225, 0.14) !important;
     opacity: 1 !important;
 }
 
