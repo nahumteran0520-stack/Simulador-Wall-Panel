@@ -416,6 +416,84 @@ body {
 .wall-width-partial { left: 28%; width: 44%; }
 .wall-width-left-only { left: 8.5%; width: 40%; }
 .wall-width-right-only { left: auto; right: 8.5%; width: 40%; }
+.wall-width-curve {
+    left: 8.5%;
+    width: 83%;
+    clip-path: url(#wpcCurveClip);
+}
+
+/* --- MODO CURVO ORGÁNICO (WPC + LED CURVO) --- */
+.wall-curve-led-svg {
+    position: absolute;
+    top: 8.5%;
+    left: 8.5%;
+    width: 83%;
+    height: 82%;
+    z-index: 6;
+    pointer-events: none;
+    display: none;
+}
+
+.room-scene.curve-mode .wall-curve-led-svg {
+    display: block;
+}
+
+.room-scene.curve-mode .wall-led-light {
+    display: none !important;
+}
+
+.curve-led-core,
+.curve-led-mid,
+.curve-led-glow {
+    fill: none;
+    stroke-linecap: round;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.curve-led-core {
+    stroke-width: 2.8;
+}
+
+.curve-led-mid {
+    stroke-width: 10;
+    filter: blur(4px);
+}
+
+.curve-led-glow {
+    stroke-width: 26;
+    filter: blur(11px);
+}
+
+.room-scene.curve-mode.curve-led-warm .curve-led-core {
+    stroke: #fffee8;
+    opacity: 1;
+}
+
+.room-scene.curve-mode.curve-led-warm .curve-led-mid {
+    stroke: rgba(255, 226, 120, 0.85);
+    opacity: 1;
+}
+
+.room-scene.curve-mode.curve-led-warm .curve-led-glow {
+    stroke: rgba(255, 198, 65, 0.65);
+    opacity: 1;
+}
+
+.room-scene.curve-mode.curve-led-cool .curve-led-core {
+    stroke: #f5fbff;
+    opacity: 1;
+}
+
+.room-scene.curve-mode.curve-led-cool .curve-led-mid {
+    stroke: rgba(195, 228, 255, 0.85);
+    opacity: 1;
+}
+
+.room-scene.curve-mode.curve-led-cool .curve-led-glow {
+    stroke: rgba(135, 195, 255, 0.65);
+    opacity: 1;
+}
 
 /* --- REFLEJO DE LUZ HACIA AFUERA (SIN LÍNEA OSCURA) --- */
 .wall-led-light {
