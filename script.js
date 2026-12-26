@@ -1,5 +1,4 @@
-JavaScript
-let currentTexture = 'blanco'; 
+let currentTexture = 'blanco';
 let currentOrientation = 'vertical';
 let currentWallType = 'blanco';
 let currentWallWidthMode = 'full';
@@ -299,7 +298,7 @@ function changeBackgroundWall(wallType, btn) {
 
     if (wallType === 'none') {
         backgroundWall.style.backgroundImage = 'none';
-        backgroundWall.style.backgroundColor = '#ffffff'; 
+        backgroundWall.style.backgroundColor = '#ffffff';
     } else {
         backgroundWall.style.backgroundImage = `url('${wallType}.jpg')`;
     }
@@ -307,7 +306,6 @@ function changeBackgroundWall(wallType, btn) {
     actualizarVisibilidadLucesLaterales();
 }
 
-// Función para cambiar el Mueble de TV (PNG transparente) con dimensiones por modelo y soporte para 2 muebles
 function changeFurniture(furnitureFile, btn) {
     if (!combineFurnitureMode) {
         document.querySelectorAll('.furniture-btn').forEach(b => b.classList.remove('active'));
@@ -359,7 +357,6 @@ function changeFurniture(furnitureFile, btn) {
     }
 }
 
-// Función para mostrar u ocultar el Televisor (Tv.png transparente)
 function toggleTv(tvFile, btn) {
     document.querySelectorAll('.tv-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
@@ -379,7 +376,6 @@ function toggleTv(tvFile, btn) {
     }
 }
 
-// Función para alternar el Ancho del Wall Panel
 function setWallWidth(mode, btn) {
     document.querySelectorAll('.width-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
@@ -387,7 +383,13 @@ function setWallWidth(mode, btn) {
     currentWallWidthMode = mode;
     const backgroundWall = document.getElementById('fullBackgroundWall');
 
-    backgroundWall.classList.remove('wall-width-full', 'wall-width-partial', 'wall-width-left-only', 'wall-width-right-only', 'wall-width-curve');
+    backgroundWall.classList.remove(
+        'wall-width-full',
+        'wall-width-partial',
+        'wall-width-left-only',
+        'wall-width-right-only',
+        'wall-width-curve'
+    );
 
     if (mode === 'full') {
         backgroundWall.classList.add('wall-width-full');
@@ -404,7 +406,6 @@ function setWallWidth(mode, btn) {
     actualizarVisibilidadLucesLaterales();
 }
 
-// Función para cambiar el color de pintura de la pared de fondo
 function setPaintColor(colorCode, btn) {
     document.querySelectorAll('.paint-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
@@ -427,29 +428,29 @@ function changeTexture(textureName, btn) {
     } else {
         btn.classList.add('active');
     }
-    
+
     currentTexture = textureName;
-    updatePanelBackground(); 
+    updatePanelBackground();
 }
 
 function setOrientation(orientation, btn) {
     document.querySelectorAll('.orient-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
-    
+
     currentOrientation = orientation;
-    
+
     const panel = document.getElementById('centralPanel');
     panel.classList.remove('vertical', 'horizontal');
     panel.classList.add(orientation);
-    
-    updatePanelBackground(); 
+
+    updatePanelBackground();
 }
 
 function updatePanelBackground() {
     const panel = document.getElementById('centralPanel');
     const ambientGlow = document.getElementById('wallAmbientGlow');
     if (!panel) return;
-    
+
     if (currentTexture === 'none') {
         panel.style.backgroundImage = 'none';
         panel.style.backgroundColor = 'transparent';
@@ -458,13 +459,13 @@ function updatePanelBackground() {
         if (ambientGlow) ambientGlow.classList.remove('glow-warm', 'glow-cool');
         return;
     }
-    
+
     panel.style.backgroundColor = '#ffffff';
     panel.style.boxShadow = '';
 
     let filename = currentTexture;
     if (currentOrientation === 'horizontal') {
-        filename = currentTexture + '-h'; 
+        filename = currentTexture + '-h';
     }
 
     panel.style.backgroundImage = `url('${filename}.jpg')`;
@@ -473,17 +474,17 @@ function updatePanelBackground() {
 function togglePanelLed(ledType, btn) {
     document.querySelectorAll('.panel-led-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
-    
+
     const panel = document.getElementById('centralPanel');
     const ambientGlow = document.getElementById('wallAmbientGlow');
     const floatingFurniture = document.getElementById('floatingFurniture');
     const floatingFurnitureSecondary = document.getElementById('floatingFurnitureSecondary');
-    
+
     panel.classList.remove('led-warm', 'led-cool');
     if (ambientGlow) ambientGlow.classList.remove('glow-warm', 'glow-cool');
     if (floatingFurniture) floatingFurniture.classList.remove('warm-tint');
     if (floatingFurnitureSecondary) floatingFurnitureSecondary.classList.remove('warm-tint');
-    
+
     if (ledType === 'warm') {
         panel.classList.add('led-warm');
         if (ambientGlow) ambientGlow.classList.add('glow-warm');
@@ -508,18 +509,18 @@ function toggleSideLed(ledType, btn) {
             roomScene.classList.add('curve-led-cool');
         }
     }
-    
+
     const lights = [
         document.getElementById('leftLong'),
         document.getElementById('leftShort'),
         document.getElementById('rightLong'),
         document.getElementById('rightShort')
     ];
-    
+
     lights.forEach(light => {
         if (!light) return;
         light.classList.remove('side-led-warm', 'side-led-cool');
-        
+
         if (ledType === 'warm') {
             light.classList.add('side-led-warm');
         } else if (ledType === 'cool') {
@@ -535,7 +536,7 @@ function toggleMobileCatalog() {
 
 function switchScreen(screenName) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    
+
     if (screenName === 'simulator') {
         document.body.classList.add('in-simulator');
     } else {
@@ -553,7 +554,7 @@ function switchScreen(screenName) {
 
 function calculatePanels() {
     registrarAccionEnSheet("Uso de Calculadora", "Cálculo de Materiales");
-    
+
     const heightInput = document.getElementById('wallHeight').value;
     const widthInput = document.getElementById('wallWidth').value;
 
@@ -576,7 +577,7 @@ function calculatePanels() {
     const remainingArea = totalArea - pvcSheetArea;
     const wallPanelCoverage = 0.46;
     const exactWallPanels = remainingArea / wallPanelCoverage;
-    const roundedWallPanels = Math.ceil(exactWallPanels); 
+    const roundedWallPanels = Math.ceil(exactWallPanels);
 
     const panelsWithWaste = Math.ceil(roundedWallPanels * 1.05);
 
@@ -587,7 +588,6 @@ function calculatePanels() {
     document.getElementById('calc-results').classList.remove('hidden');
 }
 
-// --- CONFIGURACIÓN DE GOOGLE SHEETS ---
 const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwN4ZJe2ZJ3tBU2VFbCouyhLrTz1W0vtnvAMvAtNSQsRu3630BgpnaDk8eNUZk4vCDtwQ/exec";
 
 function registrarAccionEnSheet(categoria, detalle) {
