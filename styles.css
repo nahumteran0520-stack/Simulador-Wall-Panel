@@ -422,7 +422,7 @@ body {
     clip-path: url(#wpcCurveClip);
 }
 
-/* --- MODO CURVO ORGÁNICO (WPC + LED CURVO) --- */
+/* --- MODO CURVO ORGÁNICO (WPC + LED CURVO + ANGULAR) --- */
 .wall-curve-led-svg {
     position: absolute;
     top: 8.5%;
@@ -444,15 +444,18 @@ body {
 
 .curve-led-core,
 .curve-led-mid,
-.curve-led-glow {
+.curve-led-glow,
+.curve-angular-trim,
+.curve-angular-highlight {
     fill: none;
     stroke-linecap: round;
+    stroke-linejoin: round;
     opacity: 0;
     transition: opacity 0.3s ease;
 }
 
 .curve-led-core {
-    stroke-width: 2.8;
+    stroke-width: 2.6;
 }
 
 .curve-led-mid {
@@ -461,8 +464,27 @@ body {
 }
 
 .curve-led-glow {
-    stroke-width: 26;
-    filter: blur(11px);
+    stroke-width: 28;
+    filter: blur(12px);
+}
+
+.curve-angular-trim {
+    stroke: rgba(38, 30, 24, 0.78);
+    stroke-width: 7;
+    transform: translate(2px, 2px);
+    opacity: 0;
+}
+
+.curve-angular-highlight {
+    stroke: rgba(255, 255, 255, 0.32);
+    stroke-width: 1.4;
+    transform: translate(-1px, -1px);
+    opacity: 0;
+}
+
+.room-scene.curve-mode .curve-angular-trim,
+.room-scene.curve-mode .curve-angular-highlight {
+    opacity: 1;
 }
 
 .room-scene.curve-mode.curve-led-warm .curve-led-core {
