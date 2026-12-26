@@ -201,16 +201,18 @@
                 <!-- Div para la luz ambiental y sombras en la pared -->
                 <div class="wall-ambient-glow" id="wallAmbientGlow"></div>
 
-                <!-- SVG para el recorte curvo del WPC y la luz LED curva -->
+                <!-- SVG para el recorte curvo del WPC, remate angular y luz LED curva -->
                 <svg id="wallCurveLedSvg" class="wall-curve-led-svg" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
                     <defs>
                         <clipPath id="wpcCurveClip" clipPathUnits="objectBoundingBox">
-                            <path d="M 0.14 0 L 1 0 L 1 1 L 0.91 1 C 0.91 0.64, 0.78 0.42, 0.56 0.30 C 0.34 0.18, 0.21 0.10, 0.14 0 Z"></path>
+                            <path d="M 0.015 0 L 1 0 L 1 1 L 0.91 1 C 0.91 0.64, 0.78 0.42, 0.56 0.30 C 0.34 0.18, 0.16 0.09, 0.015 0 Z"></path>
                         </clipPath>
                     </defs>
-                    <path class="curve-led-glow" d="M 140 0 C 210 70, 340 126, 560 210 C 780 294, 910 448, 910 700"></path>
-                    <path class="curve-led-mid" d="M 140 0 C 210 70, 340 126, 560 210 C 780 294, 910 448, 910 700"></path>
-                    <path class="curve-led-core" d="M 140 0 C 210 70, 340 126, 560 210 C 780 294, 910 448, 910 700"></path>
+                    <path class="curve-led-glow" d="M 15 0 C 160 63, 340 126, 560 210 C 780 294, 910 448, 910 700"></path>
+                    <path class="curve-led-mid" d="M 15 0 C 160 63, 340 126, 560 210 C 780 294, 910 448, 910 700"></path>
+                    <path class="curve-led-core" d="M 15 0 C 160 63, 340 126, 560 210 C 780 294, 910 448, 910 700"></path>
+                    <path class="curve-angular-trim" d="M 15 0 C 160 63, 340 126, 560 210 C 780 294, 910 448, 910 700"></path>
+                    <path class="curve-angular-highlight" d="M 15 0 C 160 63, 340 126, 560 210 C 780 294, 910 448, 910 700"></path>
                 </svg>
 
                 <div class="wall-led-light left-long" id="leftLong"></div>
