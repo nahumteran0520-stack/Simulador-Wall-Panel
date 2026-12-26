@@ -208,30 +208,15 @@
                         <clipPath id="wpcCurveClip" clipPathUnits="objectBoundingBox">
                             <path d="M 0.015 0 L 1 0 L 1 1 L 0.91 1 C 0.91 0.64, 0.78 0.42, 0.56 0.30 C 0.34 0.18, 0.16 0.09, 0.015 0 Z"></path>
                         </clipPath>
-
-                        <!-- Recorta el angular para que no sobresalga arriba ni en el piso -->
-                        <mask id="curveTrimMask" maskUnits="userSpaceOnUse">
-                            <rect x="6" y="4" width="988" height="692" fill="#ffffff"></rect>
-                        </mask>
-
-                        <!-- Solo deja pasar el resplandor LED hacia el lado exterior -->
-                        <mask id="curveOutwardMask" maskUnits="userSpaceOnUse">
-                            <rect x="0" y="0" width="1000" height="700" fill="#000000"></rect>
-                            <path d="M 15 0 C 160 63, 340 126, 560 210 C 780 294, 910 448, 910 700 L 0 700 L 0 1000 L 1000 1000 L 1000 0 Z" fill="#ffffff"></path>
-                        </mask>
                     </defs>
 
-                    <g mask="url(#curveTrimMask)">
-                        <g mask="url(#curveOutwardMask)">
-                            <path class="curve-led-glow" d="M 15 0 C 160 63, 340 126, 560 210 C 780 294, 910 448, 910 700"></path>
-                            <path class="curve-led-mid" d="M 15 0 C 160 63, 340 126, 560 210 C 780 294, 910 448, 910 700"></path>
-                            <path class="curve-led-core" d="M 15 0 C 160 63, 340 126, 560 210 C 780 294, 910 448, 910 700"></path>
-                        </g>
+                    <path class="curve-led-glow" d="M 15 0 C 160 63, 340 126, 560 210 C 780 294, 910 448, 910 700"></path>
+                    <path class="curve-led-mid" d="M 15 0 C 160 63, 340 126, 560 210 C 780 294, 910 448, 910 700"></path>
+                    <path class="curve-led-core" d="M 15 0 C 160 63, 340 126, 560 210 C 780 294, 910 448, 910 700"></path>
 
-                        <!-- Angular / perfil pegado al filo sin asomarse -->
-                        <path class="curve-angular-trim" d="M 15 0 C 160 63, 340 126, 560 210 C 780 294, 910 448, 910 700"></path>
-                        <path class="curve-angular-highlight" d="M 15 0 C 160 63, 340 126, 560 210 C 780 294, 910 448, 910 700"></path>
-                    </g>
+                    <!-- Angular / perfil pegado al filo sin asomarse -->
+                    <path class="curve-angular-trim" d="M 15 0 C 160 63, 340 126, 560 210 C 780 294, 910 448, 910 700"></path>
+                    <path class="curve-angular-highlight" d="M 15 0 C 160 63, 340 126, 560 210 C 780 294, 910 448, 910 700"></path>
                 </svg>
 
                 <div class="wall-led-light left-long" id="leftLong"></div>
